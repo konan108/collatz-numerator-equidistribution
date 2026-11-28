@@ -40,6 +40,7 @@ lemma two_mul_stepZ (h2 : Nat.Coprime 2 d) (b : Bool) (x : ZMod d) :
           (((ZMod.unitOfCoprime 2 h2)⁻¹ : (ZMod d)ˣ) : ZMod d)) := by rw [hu]; ring
     _ = _ := by rw [Units.mul_inv, mul_one]
 
+omit [NeZero d] in
 /-- The affine form of `F_ω` (Lemma 2.2 modulo `d`): `2^L F_ω(x) = 3^k x + β_ω`. -/
 lemma affine_F (h2 : Nat.Coprime 2 d) : ∀ (ω : List Bool) (x : ZMod d),
     (2 : ZMod d) ^ ω.length * F h2 ω x = (3 : ZMod d) ^ ones ω * x + (beta ω : ZMod d)

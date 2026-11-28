@@ -28,6 +28,7 @@ abbrev Ed (d : ℕ) := EuclideanSpace ℂ (ZMod d)
 
 /-! ### The two maps are permutations -/
 
+omit [NeZero d] in
 lemma stepZ_injective (h2 : Nat.Coprime 2 d) (h3 : Nat.Coprime 3 d) (b : Bool) :
     Function.Injective (stepZ (d := d) h2 b) := by
   intro x y hxy
@@ -295,6 +296,7 @@ lemma norm_iterate_Mz (h2 : Nat.Coprime 2 d) (h3 : Nat.Coprime 3 d) (θ : ℝ) (
 lemma allWords_zero : allWords 0 = {[]} := by
   ext ω; simp [mem_allWords]
 
+omit [NeZero d] in
 lemma iterate_Mz_apply (h2 : Nat.Coprime 2 d) (z : ℂ) : ∀ (L : ℕ) (g : Ed d) (x : ZMod d),
     ((Mz h2 z)^[L] g) x = ∑ ω ∈ allWords L, z ^ ones ω * g (F h2 ω x)
   | 0, g, x => by simp [allWords_zero, F, ones]
