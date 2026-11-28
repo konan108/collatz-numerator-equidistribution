@@ -1,5 +1,3 @@
-# Collatz cycle numerators modulo a fixed divisor: a Lean-verified zero-residue asymptotic, Syracuse compositions and the relation-lattice trace
-
 ## 1. Introduction
 
 Let $\omega$ be a parity word of length $L\ge1$ with $k$ ones. It is the parity vector of an integer cycle of the shortcut map $T(x)=x/2$, $(3x+1)/2$ exactly when $\Delta=2^L-3^k$ divides an explicit numerator $\beta_\omega$ (Böhm–Sontacchi). The cycle then consists of positive integers if and only if $k\ge1$ and $\Delta>0$. The cycle problem concerns the largest divisors of $\Delta$. This note studies the opposite end: a *fixed* divisor $d$ of $\Delta$, and only the event $d\mid\beta_\omega$ (the zero residue class).

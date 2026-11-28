@@ -52,4 +52,4 @@ Source: `docs/reviews/2026-11-28-chatgpt-cross-review-v2.md` (commit `161d0e2`),
 | 21 | Abstract | $p\ge5$; primitive bound with $N^{\rm prim}_{L,k}$ and $\kappa'$; certified values named as normalized spectral radii at $r=\gamma/(1-\gamma)$ | XR-05 | — |
 | 22 | §6 | Uniform $\kappa$: relative asymptotic only for $d(L)(L+1)\kappa^L\to0$; size of $-\ln\kappa$ not implied by Theorem 1 | XR-06 | P |
 | 23 | §4 after Cor 4 | "Only the zero class transfers" replaced by the scope of the argument: any residue set invariant under multiplication by 2 and 3 | XR-07 | P |
-
+| 24 | Manuscript, new file `rstation-equidist-v2-title.md` | Title line removed from the manuscript and kept as a separate file, matching the rStation fields title – abstract – manuscript | — (editorial) | — |
