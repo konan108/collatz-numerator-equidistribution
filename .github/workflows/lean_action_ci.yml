@@ -1,0 +1,35 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+
+      - name: Axiom-Bericht erzeugen
+        run: |
+          set -o pipefail
+          mkdir -p axiom-report
+          lake env lean CollatzLean/AxiomReport.lean | tee axiom-report/axioms.txt
+          echo "commit: ${GITHUB_SHA}" > axiom-report/commit.txt
+
+      - name: Axiom-Bericht pruefen
+        run: |
+          python3 skripte/check_axioms.py axiom-report/axioms.txt CollatzLean/AxiomReport.lean
+
+      - name: Axiom-Bericht anhaengen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-report-${{ github.sha }}
+          path: axiom-report/

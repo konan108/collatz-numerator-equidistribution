@@ -1,0 +1,31 @@
+40 of 40 runs to do
+  20/40       11 s
+  40/40       21 s
+
+wall time 21 s for 40 runs
+  range     10000 T:    0.01 s per run (S = 1000)
+  range     10000 A:    0.07 s per run (S = 1000)
+  range     10000 B:    0.51 s per run (S = 1000)
+  range     10000 C:    0.38 s per run (S = 1000)
+  range     10000 D:    0.07 s per run (S = 1000)
+  range    160000 T:    0.13 s per run (S = 1000)
+  range    160000 A:    0.50 s per run (S = 1000)
+  range    160000 B:    1.82 s per run (S = 1000)
+  range    160000 C:    2.27 s per run (S = 1000)
+  range    160000 D:    0.29 s per run (S = 1000)
+  range   2560000 T:    0.65 s per run (S = 1000)
+  range   2560000 A:    2.68 s per run (S = 1000)
+  range   2560000 B:    9.45 s per run (S = 1000)
+  range   2560000 C:   10.92 s per run (S = 1000)
+  range   2560000 D:    1.08 s per run (S = 1000)
+  range  10240000 T:    1.15 s per run (S = 1000)
+  range  10240000 A:    1.99 s per run (S = 1000)
+  range  10240000 B:   14.40 s per run (S = 1000)
+  range  10240000 C:   10.44 s per run (S = 1000)
+  range  10240000 D:    2.30 s per run (S = 1000)
+  S =  20000: estimate  12.22 h on 8 workers (J = 16 time used for all J)
+  S =  10000: estimate   6.13 h on 8 workers (J = 16 time used for all J)
+  S =   5000: estimate   3.09 h on 8 workers (J = 16 time used for all J)
+  S =   2000: estimate   1.24 h on 8 workers (J = 16 time used for all J)
+  S =   1000: estimate   0.62 h on 8 workers (J = 16 time used for all J)
+S = 2000 written to data/exp21_config.json; record it as a dated entry in the change log of the plan

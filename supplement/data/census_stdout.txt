@@ -1,0 +1,13 @@
+partition: 6 workers, modulus 18, residues [1, 5, 7, 11, 13, 17]
+4594 values of q finished  [0.5 min]
+8187 values of q finished  [1.0 min]
+10508 values of q finished  [1.5 min]
+11000 values of q finished  [2.0 min]
+12127 values of q finished  [2.5 min]
+13224 values of q finished  [3.0 min]
+13333 values of q finished  [3.5 min]
+q values: 13333   cycles of length <= 1000: 101942
+q with overflow or undecided starts: 0 []
+q with a difference in cycles of length <= 1000: 0 []
+q with a difference in cycles with minimum <= min(W,300) q: 0 []
+max window W: 99881.572   total start values: 7451746364   CPU seconds: 754.7

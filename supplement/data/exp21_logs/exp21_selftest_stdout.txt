@@ -1,0 +1,9 @@
+uniformity A: chi2 = 40.3 (32 df; 99.9% quantile 62.5)
+uniformity B: chi2 = 22.3 (32 df; 99.9% quantile 62.5)
+uniformity C: chi2 = 57.1 (32 df; 99.9% quantile 62.5)
+uniformity D: chi2 = 34.5 (32 df; 99.9% quantile 62.5)
+J=0 vs T_q means (must be identical):
+11351 2005 163.983541 357.543641 521.527182 0 0 0 2005 5b18354d756875d6
+11351 2005 163.983541 357.543641 521.527182 0 0 0 2005 5b18354d756875d6
+11351 2005 163.983541 357.543641 521.527182 0 0 0 2005 5b18354d756875d6
+SELF-TEST PASSED

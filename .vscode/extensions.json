@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "leanprover.lean4",
+    "ms-python.python",
+    "github.vscode-pull-request-github"
+  ]
+}

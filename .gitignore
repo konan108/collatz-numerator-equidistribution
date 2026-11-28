@@ -1,0 +1,16 @@
+# Lean/Lake build output and Mathlib checkout
+.lake/
+build/
+lake-packages/
+
+# local outputs
+axiom-report/
+out/
+__pycache__/
+
+# editor/OS
+.vscode/*
+!.vscode/extensions.json
+*.swp
+Thumbs.db
+desktop.ini

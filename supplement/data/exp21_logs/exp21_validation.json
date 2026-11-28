@@ -1,0 +1,15 @@
+{
+  "rows": 5200,
+  "primes": 400,
+  "coverage_ok": true,
+  "unique_keys": true,
+  "seeds_and_S_ok": true,
+  "paired_starts_ok": true,
+  "errors": {
+    "overflow": 0,
+    "undecided": 0,
+    "violations": 0
+  },
+  "independently_recomputed_point_count": 109,
+  "maximum_point_difference": 1.0658141036401503e-14
+}

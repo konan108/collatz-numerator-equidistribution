@@ -1,0 +1,53 @@
+{
+ "validity": {
+  "V1_bad": [],
+  "V1_ok": true,
+  "missing": [],
+  "excluded_(d,role)": [],
+  "excluded_fraction": 0.0,
+  "valid": true
+ },
+ "H1": {
+  "median_residual": {
+   "R1": -0.008379990711437357,
+   "R2": -0.007127239974200561,
+   "R3": -0.0057578075507285775,
+   "R4": -0.0054322941820530435
+  },
+  "kref_gamma": 0.7309481518825841,
+  "verdict": "unklar",
+  "verdict_final": "unklar"
+ },
+ "H2": {
+  "pairs_used": 87,
+  "positive": 60,
+  "sign_test_p": 0.00026217733689751243,
+  "median_diff": 0.028955636922873507,
+  "verdict": "stuetzt",
+  "verdict_final": "stuetzt"
+ },
+ "descriptive": {
+  "R1_p0.5_median_residual": -0.011410075887105353,
+  "R1_p0.7_median_residual": -0.0043836062968505285,
+  "R2_p0.5_median_residual": -0.010789860655027905,
+  "R2_p0.7_median_residual": -0.0039952816421521264,
+  "F3": {
+   "5077565": 0.8011897270429917
+  },
+  "H2_residual_S_median_q90_max": [
+   0.023201036230610317,
+   0.0756242973651887,
+   0.10608410775740107
+  ],
+  "H2_residual_C_median_q90_max": [
+   -0.007334517382635242,
+   -0.0036952605674917794,
+   0.005668093707896449
+  ],
+  "AUC_rho_for_residual_ge_0.02": 0.8201426630434783,
+  "n_pos_neg": [
+   46,
+   128
+  ]
+ }
+}
