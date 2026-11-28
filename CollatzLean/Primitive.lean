@@ -227,6 +227,7 @@ lemma N_split (L k : ℕ) : (Nat.choose L k : ℝ) = Nprim L k + Pcount L k := b
   unfold Nprim Pcount
   exact_mod_cast this.symm
 
+omit [NeZero d] in
 open Classical in
 lemma A_split (L k : ℕ) :
     (Aprim d L k : ℝ) ≤ Ad d L k ∧ (Ad d L k : ℝ) ≤ Aprim d L k + Pcount L k := by
@@ -244,6 +245,7 @@ lemma A_split (L k : ℕ) :
   · have : Ad d L k ≤ Aprim d L k + Pcount L k := by omega
     exact_mod_cast this
 
+omit [NeZero d] in
 open Classical in
 lemma Aprim_le (L k : ℕ) : Aprim d L k ≤ Nprim L k := by
   unfold Aprim Nprim; apply card_le_card; intro ω; simp only [mem_filter]; tauto

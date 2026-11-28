@@ -28,6 +28,7 @@ def F (h2 : Nat.Coprime 2 d) : List Bool → ZMod d → ZMod d
   | [], x => x
   | b :: ω, x => F h2 ω (stepZ h2 b x)
 
+omit [NeZero d] in
 lemma two_mul_stepZ (h2 : Nat.Coprime 2 d) (b : Bool) (x : ZMod d) :
     2 * stepZ h2 b x = (3 : ZMod d) ^ (if b then 1 else 0) * x + (bit b : ZMod d) := by
   unfold stepZ
@@ -52,7 +53,7 @@ lemma affine_F (h2 : Nat.Coprime 2 d) : ∀ (ω : List Bool) (x : ZMod d),
         = 2 * ((2 : ZMod d) ^ ω.length * F h2 ω (stepZ h2 b x)) := by ring
       _ = 2 * ((3 : ZMod d) ^ ones ω * stepZ h2 b x + (beta ω : ZMod d)) := by rw [ih]
       _ = (3 : ZMod d) ^ ones ω * (2 * stepZ h2 b x) + 2 * (beta ω : ZMod d) := by ring
-      _ = _ := by rw [hs]; cases b <;> simp [bit, pow_add] <;> ring
+      _ = _ := by rw [hs]; cases b <;> simp [bit, pow_add]; ring
 
 /-- If `d ∣ Δ_ω`, then `F_ω` is the translation by `β_ω / 2^L`; it fixes `x` iff `d ∣ β_ω`. -/
 lemma fixed_iff (h2 : Nat.Coprime 2 d) (ω : List Bool) (hd : (d : ℤ) ∣ Delta ω) (x : ZMod d) :

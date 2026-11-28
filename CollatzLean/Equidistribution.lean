@@ -46,6 +46,7 @@ def Uop (h2 : Nat.Coprime 2 d) (b : Bool) : Ed d →ₗ[ℂ] Ed d where
   map_add' f g := by ext x; simp
   map_smul' c f := by ext x; simp
 
+omit [NeZero d] in
 @[simp] lemma Uop_apply (h2 : Nat.Coprime 2 d) (b : Bool) (g : Ed d) (x : ZMod d) :
     Uop h2 b g x = g (stepZ h2 b x) := rfl
 
@@ -71,6 +72,7 @@ lemma sum_Uop (h2 : Nat.Coprime 2 d) (h3 : Nat.Coprime 3 d) (b : Bool) (g : Ed d
 
 def Mz (h2 : Nat.Coprime 2 d) (z : ℂ) (g : Ed d) : Ed d := Uop h2 false g + z • Uop h2 true g
 
+omit [NeZero d] in
 lemma Mz_apply (h2 : Nat.Coprime 2 d) (z : ℂ) (g : Ed d) (x : ZMod d) :
     Mz h2 z g x = g (stepZ h2 false x) + z * g (stepZ h2 true x) := by
   simp [Mz]
@@ -99,6 +101,7 @@ lemma continuous_Mz (h2 : Nat.Coprime 2 d) :
 
 /-! ### The key identity: `B ∘ A = A ∘ B + 1/4` -/
 
+omit [NeZero d] in
 lemma stepZ_comm (h2 : Nat.Coprime 2 d) (x : ZMod d) :
     stepZ h2 true (stepZ h2 false x) = stepZ h2 false (stepZ h2 true x) +
       (((ZMod.unitOfCoprime 2 h2)⁻¹ : (ZMod d)ˣ) : ZMod d) ^ 2 := by
@@ -133,9 +136,11 @@ lemma eq_zero_of_shift_invariant (f : Ed d) (t : ZMod d) (ht : IsUnit t)
 
 /-! ### Strict contraction of `M_z²` on sum-zero functions -/
 
+omit [NeZero d] in
 lemma Mz_smul (h2 : Nat.Coprime 2 d) (z c : ℂ) (g : Ed d) : Mz h2 z (c • g) = c • Mz h2 z g := by
   unfold Mz; rw [map_smul, map_smul, smul_add, smul_comm z c]
 
+omit [NeZero d] in
 lemma Mz_zero (h2 : Nat.Coprime 2 d) (z : ℂ) : Mz h2 z (0 : Ed d) = 0 := by
   unfold Mz; simp
 
@@ -311,6 +316,7 @@ def cfix (h2 : Nat.Coprime 2 d) (ω : List Bool) : ℂ :=
 /-- `δ_x − 1/d`, a function with sum zero. -/
 def δq (x : ZMod d) : Ed d := WithLp.toLp 2 (fun y => (if y = x then (1 : ℂ) else 0) - 1 / (d : ℂ))
 
+omit [NeZero d] in
 lemma δq_apply (x y : ZMod d) : δq x y = (if y = x then (1 : ℂ) else 0) - 1 / (d : ℂ) := rfl
 
 lemma sum_δq (x : ZMod d) : ∑ y, δq x y = 0 := by

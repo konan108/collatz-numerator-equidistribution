@@ -52,7 +52,7 @@ theorem affine_iterate_q (q : ℤ) (hq : q % 2 = 1) (L : ℕ) (y : ℤ) :
     calc 2 ^ n * 2 * (Tq q)^[n] (Tq q y) = 2 * (2 ^ n * (Tq q)^[n] (Tq q y)) := by ring
       _ = 2 * (3 ^ ones (paritiesQ q (Tq q y) n) * Tq q y + q * beta (paritiesQ q (Tq q y) n)) := by rw [h1]
       _ = 3 ^ ones (paritiesQ q (Tq q y) n) * (2 * Tq q y) + q * (2 * beta (paritiesQ q (Tq q y) n)) := by ring
-      _ = _ := by rw [h2]; cases odd? y <;> simp [bit, pow_add] <;> ring
+      _ = _ := by rw [h2]; cases odd? y <;> simp [bit, pow_add]; ring
 
 lemma step_of_eq_q (q : ℤ) (hq : q % 2 = 1) (b : Bool) (ω : List Bool) (y : ℤ)
     (h : Delta (b :: ω) * y = q * beta (b :: ω)) :
@@ -104,7 +104,7 @@ theorem cycle_equation_q (q : ℤ) (hq : q % 2 = 1) (ω : List Bool) (hω : ω �
     unfold Delta; linarith
   · intro h
     have hw := walk_q q hq ω [] y (by simpa using hω) (by simpa using h)
-    simp only [List.append_nil, List.nil_append] at hw
+    simp only [List.nil_append] at hw
     refine ⟨?_, hw.1⟩
     have hD := Delta_ne_zero ω hω
     have : Delta ω * (Tq q)^[ω.length] y = Delta ω * y := by rw [hw.2, h]

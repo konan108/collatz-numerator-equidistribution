@@ -166,7 +166,7 @@ lemma card_words (L k : ℕ) : (words L k).card = Nat.choose L k := by
           · left; exact ⟨ω, ⟨by simpa using hL, by simpa [ones_cons] using hk⟩, rfl⟩
           · right
             have hk' : ones ω + 1 = k := by simpa [ones_cons, add_comm] using hk
-            rw [if_neg (show ¬ (k = 0) by omega)]
+            rw [ite_eq_right (show ¬ (k = 0) by omega)]
             exact Finset.mem_image.mpr ⟨ω, mem_words.mpr ⟨by simpa using hL, by omega⟩, rfl⟩
       · rintro (⟨ω', ⟨hL, hk⟩, rfl⟩ | h)
         · exact ⟨by simp [hL], by simp [ones_cons, hk]⟩
@@ -180,7 +180,7 @@ lemma card_words (L k : ℕ) : (words L k).card = Nat.choose L k := by
       cases k with
       | zero => simp
       | succ k =>
-        rw [if_neg (show ¬ (k + 1 = 0) by omega), Finset.card_image_of_injective _ (fun a b h => by simpa using h), ih,
+        rw [ite_eq_right (show ¬ (k + 1 = 0) by omega), Finset.card_image_of_injective _ (fun a b h => by simpa using h), ih,
           Nat.choose_succ_succ]
         simp [add_comm]
     · rw [Finset.disjoint_left]

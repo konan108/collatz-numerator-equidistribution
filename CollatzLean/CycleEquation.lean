@@ -46,7 +46,7 @@ def Delta (ω : List Bool) : ℤ := 2 ^ ω.length - 3 ^ ones ω
 /-! ### Basic facts -/
 
 lemma ones_cons (b : Bool) (ω : List Bool) : ones (b :: ω) = (if b then 1 else 0) + ones ω := by
-  cases b <;> simp [ones, List.count_cons] <;> omega
+  cases b <;> simp [ones]; omega
 
 lemma two_mul_T (x : ℤ) : 2 * T x = 3 ^ (if odd? x then 1 else 0) * x + bit (odd? x) := by
   unfold T odd? bit
@@ -112,12 +112,12 @@ theorem rotation (b : Bool) (ω : List Bool) :
     2 * beta (ω ++ [b]) = 3 ^ (if b then 1 else 0) * beta (b :: ω) + bit b * Delta (b :: ω) := by
   rw [beta_append_single]
   simp only [beta, Delta, List.length_cons, ones_cons]
-  cases b <;> simp [bit, pow_succ, pow_add] <;> ring
+  cases b <;> simp [bit, pow_succ, pow_add]; ring
 
 /-! ### Theorem 2.3 (cycle equation, integer form) -/
 
 lemma Delta_rotate (b : Bool) (ω : List Bool) : Delta (ω ++ [b]) = Delta (b :: ω) := by
-  simp [Delta, ones, List.count_append, List.count_cons, add_comm]
+  simp [Delta, ones, List.count_append, List.count_cons]
 
 lemma Delta_odd (ω : List Bool) (h : ω ≠ []) : Delta ω % 2 = 1 := by
   unfold Delta
@@ -199,7 +199,7 @@ theorem cycle_equation (ω : List Bool) (hω : ω ≠ []) (n : ℤ) :
     unfold Delta; linarith
   · intro h
     have hw := walk ω [] n (by simpa using hω) (by simpa using h)
-    simp only [List.append_nil, List.nil_append] at hw
+    simp only [List.nil_append] at hw
     refine ⟨?_, hw.1⟩
     have hD := Delta_ne_zero ω hω
     have : Delta ω * T^[ω.length] n = Delta ω * n := by rw [hw.2, h]
