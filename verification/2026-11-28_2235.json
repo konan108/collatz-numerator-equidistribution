@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-28T22:35+01:00",
+  "package": "Lean files switched to the module system",
+  "previous_record": "2026-11-28_2215.json (commit 6ec7f22, Lean v4.37.0-rc1)",
+  "commit": "9321421",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "changes": [
+    "all seven CollatzLean/*.lean modules: `module` header, `public import`, `@[expose] public section` (same convention as konan108/collatz-h-lean)",
+    "CollatzLean.lean and CollatzLean/AxiomReport.lean stay ordinary files"
+  ],
+  "statements_changed": "none; no proof changed",
+  "build_status": {
+    "ci": "green: Lean Action CI run 46186977973 on 9321421; 25/25 axiom entries [propext, Classical.choice, Quot.sound]; 0 module-system warnings (before: one per Mathlib import); 23 remaining style-linter warnings",
+    "local": "pending"
+  }
+}

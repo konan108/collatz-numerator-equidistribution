@@ -137,7 +137,7 @@ For composite moduli, an affine map with multiplier $\ne1$ can have zero or seve
 
 ## 5. Formal verification
 
-The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses Lean `v4.37.0-rc1` and Mathlib `v4.37.0-rc1` (commit `31ce06ea`, pinned in `lake-manifest.json`). It was first built and audited on Lean `v4.35.0-rc4` (commit `3ab9a66`); the move to `v4.37.0-rc1` renamed two Mathlib lemmas (`continuous_finset_sum`, `if_true`/`if_false`) and changed no statement.
+The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses Lean `v4.37.0-rc1` and Mathlib `v4.37.0-rc1` (commit `31ce06ea`, pinned in `lake-manifest.json`). It was first built and audited on Lean `v4.35.0-rc4` (commit `3ab9a66`); the move to `v4.37.0-rc1` renamed two Mathlib lemmas (`continuous_finset_sum`, `if_true`/`if_false`) and changed no statement; the files then moved to the Lean module system.
 
 | Statement | Lean |
 |---|---|
@@ -231,7 +231,7 @@ The following results of the parent manuscript are archived under `supplement/`.
 
 ## 10. Reproduction
 
-Repository: https://github.com/konan108/collatz-numerator-equidistribution, commit `6ec7f22` (Lean sources; later commits change only text and records).
+Repository: https://github.com/konan108/collatz-numerator-equidistribution, commit `9321421` (Lean sources; later commits change only text and records).
 
 ```
 lake exe cache get
