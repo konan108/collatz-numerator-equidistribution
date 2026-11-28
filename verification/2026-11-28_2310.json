@@ -14,6 +14,6 @@
   "statements_changed": "none",
   "build_status": {
     "ci": "green: runs 46189115519 (f48c3ca), 46189464809 (1585310), 46189744205 (11db2e1); final run: 0 warnings in CollatzLean, 25/25 axiom entries [propext, Classical.choice, Quot.sound]",
-    "local": "pending"
+    "local": "green: author's Windows 11 PC, 28.11.2026 ~22:15, main 83e595b (Lean sources = 11db2e1); 'Build completed successfully (5061 jobs)' without warnings in CollatzLean; 25/25 axiom entries [propext, Classical.choice, Quot.sound]"
   }
 }
