@@ -3,8 +3,8 @@ defaultTargets = ["CollatzLean"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "95142c9c4fdb4ff9632553901cfc82d5c84a8ad4"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "CollatzLean"
