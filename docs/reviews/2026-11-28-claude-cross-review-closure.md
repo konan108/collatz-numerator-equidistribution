@@ -98,4 +98,4 @@ REV-03 ist abgeschlossen: ChatGPT hat die Korrektur (exponentielles, nicht linea
 
 **RELEASE_READY.** Alle P1- und P2-Befunde sind bestätigt und umgesetzt. Es wurde kein neues mathematisches Problem gefunden. Die Änderungen sind rein textlich. Version 2 ist eingefroren; weitere Änderungen gehören in eine spätere Version.
 
-Release-Tag: `equidist-v2` (annotiert). Für die Einreichung Raw-Links mit diesem Tag oder dem Tag-Commit verwenden.
+Release-Stand: Commit `179b02f` auf `main`. Für die Einreichung Raw-Links mit diesem Commit verwenden. Ein Tag `equidist-v2` wird bei Bedarf in der GitHub-Oberfläche gesetzt.
