@@ -148,7 +148,7 @@ $$
 *Absorbing the polynomial factors.* Fix $\kappa_1$ with $\max(\kappa,2^{-h_0/2})<\kappa_1<1$.
 - There is $L_1$ such that for $L\ge L_1$: (i) $P\le N_{L,k}/2$, hence $N_{L,k}\le2N^{\rm prim}_{L,k}$; and (ii) $2\bigl((L+1)\kappa^L+L(L+1)2^{-h_0L/2}\bigr)\le(L+1)\kappa_1^L$. Then the right-hand side is at most $(L+1)\kappa_1^LN^{\rm prim}_{L,k}$.
 - For the finitely many lengths $1\le L<L_1$ (each with finitely many $k$) the trivial bound $|A^{\rm prim}_d-N^{\rm prim}_{L,k}/d|\le N^{\rm prim}_{L,k}$ suffices once $(L+1)\kappa'^L\ge1$.
-- So $\kappa'=\max\bigl(\kappa_1,\max_{L<L_1}(L+1)^{-1/L}\bigr)<1$ works. If $N^{\rm prim}_{L,k}=0$ there is nothing to prove. $\square$
+- So $\kappa'=\max\bigl(\kappa_1,\max_{1\le L<L_1}(L+1)^{-1/L}\bigr)<1$ works. If $N^{\rm prim}_{L,k}=0$ there is nothing to prove. $\square$
 
 ### Lemma 2
 
@@ -275,7 +275,7 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 
 **rStation 216 and 218** (216 version 1; 218 version 3, §1).
 - *Setting.* A primitive nonconstant parity word $w$ of least period $n\ge2$ with $u$ ones and $2^n-3^u>0$, its rational cycle, and the reduced denominator $q$ of that cycle; $q=1$ exactly for integer cycles.
-- *General inequality.* Paper 218, Theorem 1, bounds $z=\log_2q$ from below for a shift $h$ with $s(h)$ mismatches under the condition $M=n/\gcd(h,n)\ge s(h)+1$. The bound depends on $s$, $\gcd(h,n)$, the continued fraction of $h/\gcd(h,n)$ modulo $M$ and a constant $C$. Few mismatches alone do not give a linear rate.
+- *General inequality.* Paper 218, Theorem 1, bounds $z=\log_2q$ from below for a shift $h$ with $s(h)$ mismatches under the condition $M=n/\gcd(h,n)\ge s(h)+1$. The bound depends on $s$, $\gcd(h,n)$, the continued fraction of $a'/M$, where $a'$ is the inverse of $h/\gcd(h,n)$ modulo $M$ and a constant $C$. Few mismatches alone do not give a linear rate.
 - *Exponential rate.* For unit-rotation codings by at most $k$ intervals with $n\ge2k+1$ (218, Corollary 2), together with the input (I5) $C<600\,n^{14.3}$ (from Lagarias) and the bound $t\le2\log_2n+1$ on the number of continued-fraction digits, paper 218 obtains $\log_2q\ge c_kn-O_k(\log n)$ with $c_k=1/[2k(1+8k\alpha H_{2k})]$, $\alpha=\log_23$, $H_s=\sum_{i=0}^s\alpha^i$; so $1/c_2=1565.06\ldots$. Paper 216, (18), gives $q>2^{n/1643-11}/n^{16}$ for two-interval codings.
 - *Comparison.* This is a lower bound of the same exponential type in $q$ as the one in Section 6. It holds only on the thin class of codings with a fixed number of intervals, and the constant is far smaller: $c_2=1/1565.06\ldots$ against $\delta/\ln2\approx0.050$ in Section 6.
 - So these results do not prove the conjecture on any class at its strength. They are evidence for its direction.
