@@ -12,6 +12,6 @@
   "statements_changed": "none; no proof changed",
   "build_status": {
     "ci": "green: Lean Action CI run 46186977973 on 9321421; 25/25 axiom entries [propext, Classical.choice, Quot.sound]; 0 module-system warnings (before: one per Mathlib import); 23 remaining style-linter warnings",
-    "local": "pending"
+    "local": "green: author's Windows 11 PC, 28.11.2026 ~21:55, commit bcd005b (Lean sources = 9321421); fresh .lake; 'Build completed successfully (5061 jobs)'; 25/25 axiom entries [propext, Classical.choice, Quot.sound]; no module-system warnings; remaining warnings: style linters (unused section variables, unused simp args, <;>) and deprecated if_neg (2x, Binomial.lean)"
   }
 }
