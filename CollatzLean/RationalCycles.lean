@@ -1,15 +1,19 @@
+module
+
 /-
   Collatz v19.5 -- Lean formalisation, stage 3.
   Paper: the maps `T_q(y) = y/2, (3y+q)/2`, the cycle equation `Δ y = q β` for them,
   minimal period versus primitivity (Definition 2.5, Lemma 2.6, Corollary 2.7 with minimality),
   and Proposition 5.1 (Lagarias: rational cycles of `T` ↔ cycles of `T_q` prime to `q`).
 -/
-import CollatzLean.CycleEquation
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Tactic.Push
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.IntervalCases
+public import CollatzLean.CycleEquation
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.Tactic.Push
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 namespace Collatz
 

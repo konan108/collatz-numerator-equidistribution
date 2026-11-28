@@ -1,11 +1,15 @@
+module
+
 /-
   Collatz v19.5 -- Lean formalisation, stage 4a (auxiliary).
   The largest term of the binomial expansion of L^L = (k + (L-k))^L sits at j = k:
   L^L ≤ (L+1) · C(L,k) · k^k · (L-k)^(L-k).
   Also: the number of words of length L with k ones is C(L,k).
 -/
-import Mathlib.Data.Nat.Choose.Sum
-import CollatzLean.ReturnFormula
+public import Mathlib.Data.Nat.Choose.Sum
+public import CollatzLean.ReturnFormula
+
+@[expose] public section
 
 namespace Collatz
 

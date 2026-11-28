@@ -1,3 +1,5 @@
+module
+
 /-
   Collatz v20 -- Lean formalisation, stage 5a and 5c.
   5a: Lemma 3.3 (trace on the relation lattice) in counting form, for prime moduli:
@@ -7,9 +9,11 @@
   5c: the consequence of Lemma 2.4 (d ∣ β_ω ⟺ d ∣ β_{ρ(ω)} for every d ∣ Δ), the invariance of g under rotation, and the gcd formula
       of Lemma 2.6 (g(u^m) = |Δ_{u^m}/Δ_u| · g(u)).
 -/
-import CollatzLean.Binomial
-import CollatzLean.RationalCycles
-import Mathlib.Algebra.Field.ZMod
+public import CollatzLean.Binomial
+public import CollatzLean.RationalCycles
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 namespace Collatz
 

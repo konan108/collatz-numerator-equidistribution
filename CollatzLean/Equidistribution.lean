@@ -1,3 +1,5 @@
+module
+
 /-
   Collatz v19.5 -- Lean formalisation, stage 4a.
   Paper: Theorem 3.2, first statement (equidistribution of `β_ω` modulo a fixed `d`):
@@ -7,9 +9,11 @@
   functions + compactness, coefficient extraction with roots of unity); the key step is the same:
   `B ∘ A` and `A ∘ B` differ by the translation `+1/4`.
 -/
-import CollatzLean.Binomial
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.RingTheory.RootsOfUnity.Complex
+public import CollatzLean.Binomial
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 namespace Collatz
 

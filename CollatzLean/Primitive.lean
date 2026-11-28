@@ -1,3 +1,5 @@
+module
+
 /-
   Collatz v20 -- Lean formalisation, stage 5b.
   Paper: Theorem 3.2, second statement (primitive sequences).
@@ -6,9 +8,11 @@
   C(e,j)^m · k^k (L−k)^{L−k} ≤ L^L for L = me, k = mj, and L^L ≤ (L+1)·C(L,k)·k^k(L−k)^{L−k}.
   Moreover C(L,k) ≥ (L/k)^k/(L+1) ≥ c^L/(L+1) with c = (1/b)^a > 1 when a ≤ k/L ≤ b.
 -/
-import CollatzLean.Equidistribution
-import CollatzLean.TraceLattice
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import CollatzLean.Equidistribution
+public import CollatzLean.TraceLattice
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 namespace Collatz
 

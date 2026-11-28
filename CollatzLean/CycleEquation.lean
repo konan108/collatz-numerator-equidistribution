@@ -1,15 +1,19 @@
+module
+
 /-
   Collatz v19.5 -- Lean formalisation, stage 1.
   Paper: Definition 2.1, Lemma 2.2 (affine iterate), Lemma 2.4 (rotation),
   Theorem 2.3 (cycle equation, integer form), positive form of Corollary 2.7 (without minimality).
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace Collatz
 

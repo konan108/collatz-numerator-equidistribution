@@ -1,3 +1,5 @@
+module
+
 /-
   Collatz v19.5 -- Lean formalisation, stage 2.
   Paper: Proposition 3.1 (return formula), in counting form:
@@ -7,7 +9,9 @@
   (The identification of the left side with `[z^k] Tr (P₀ + z P₁)^L` -- the trace of a product of
   permutation matrices counts the fixed points of the composed permutation -- is standard and not formalised.)
 -/
-import CollatzLean.CycleEquation
+public import CollatzLean.CycleEquation
+
+@[expose] public section
 
 namespace Collatz
 
