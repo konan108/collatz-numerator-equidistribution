@@ -172,6 +172,7 @@ lemma exists_compWord_aux (r : List Bool) :
         · exact ha x hx
       · simp only [compWord]
         rw [h]
+        simp
 
 theorem exists_compWord (ω : List Bool) (h : ω[0]? = some true) :
     ∃ a : List ℕ, (∀ x ∈ a, 0 < x) ∧ compWord a = ω := by
