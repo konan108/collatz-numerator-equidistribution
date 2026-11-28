@@ -273,7 +273,7 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 - *Modulo 7, restricted.* Paper 8 states $N_7(0;2m,4m-3)=2\binom m3$ on the alphabet $\{1,2\}$ (three valuations $1$, the others $2$; $\binom{2m}3$ compositions); here $7\mid2^{4m-3}-3^{2m}$. The proportion tends to $1/4$, while $k/L\to1/2$ is interior. This concerns the restricted ensemble only. On the unrestricted ensemble, Theorem 1 and Corollary 4 give $1/7$. The results are compatible and complementary.
 - *Check.* Both statements of paper 8 were checked by exact enumeration for odd $k\le15$ and $4\le m\le11$ (`scripts/check_transfer_v2.py` in the supplement). This is a check for small parameters, not an audit of the proofs in paper 8.
 
-**rStation 216 and 218** [11, 12] (216 version 1; 218 version 3, §1).
+**rStation 216 and 218** [11], [12] (216 version 1; 218 version 3, §1).
 - *Setting.* A primitive nonconstant parity word $w$ of least period $n\ge2$ with $u$ ones and $2^n-3^u>0$, its rational cycle, and the reduced denominator $q$ of that cycle; $q=1$ exactly for integer cycles.
 - *General inequality.* Paper 218, Theorem 1, bounds $z=\log_2q$ from below for a shift $h$ with $s(h)$ mismatches under the condition $M=n/\gcd(h,n)\ge s(h)+1$. The bound depends on $s$, $\gcd(h,n)$, the continued fraction of $a'/M$, where $a'$ is the inverse of $h/\gcd(h,n)$ modulo $M$ and a constant $C$. Few mismatches alone do not give a linear rate.
 - *Exponential rate.* For unit-rotation codings by at most $k$ intervals with $n\ge2k+1$ (218, Corollary 2), together with the input (I5) $C<600\,n^{14.3}$ (from Lagarias [4]) and the bound $t\le2\log_2n+1$ on the number of continued-fraction digits, paper 218 obtains $\log_2q\ge c_kn-O_k(\log n)$ with $c_k=1/[2k(1+8k\alpha H_{2k})]$, $\alpha=\log_23$, $H_s=\sum_{i=0}^s\alpha^i$; so $1/c_2=1565.06\ldots$. Paper 216, (18), gives $q>2^{n/1643-11}/n^{16}$ for two-interval codings.
@@ -316,7 +316,7 @@ The following results of the parent manuscript are archived in the `supplement/`
 
 ## 10. Reproduction
 
-Repository: https://github.com/konan108/collatz-numerator-equidistribution, fixed commit `40bd3b8` (https://github.com/konan108/collatz-numerator-equidistribution/tree/40bd3b8). It contains the complete Lean development and the archived computations; later commits change only text and records. Code is under the MIT license, text and data under CC BY 4.0.
+Repository: https://github.com/konan108/collatz-numerator-equidistribution, fixed commit `40bd3b8` (https://github.com/konan108/collatz-numerator-equidistribution/tree/40bd3b8). It contains the complete Lean development and the archived computations; later commits do not change the Lean sources. Code is under the MIT license, text and data under CC BY 4.0.
 
 ```
 lake exe cache get
@@ -324,7 +324,7 @@ lake build
 lake env lean CollatzLean/AxiomReport.lean
 ```
 
-- Example 5 (in the rStation supplement or the repository folder `supplement/`): `python3 scripts/certified_lower_bounds.py --L 200` (needs mpmath) writes `data/certified_lower_bounds.json`; the re-check is `python3 scripts/verify_certificates.py`.
+- Example 5 (in the rStation supplement or the repository folder `supplement/`): `python3 scripts/certified_lower_bounds.py --L 200` (needs numpy and mpmath) writes `data/certified_lower_bounds.json`; the re-check is `python3 scripts/verify_certificates.py`.
 - Corollary 4 and the paper-8 statements, for small parameters: `python3 scripts/check_transfer_v2.py`.
 - Supplementary computations of Section 8: `supplement/README.md` in the repository.
 

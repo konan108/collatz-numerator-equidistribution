@@ -52,8 +52,8 @@ Lean (Lean v4.37.0-rc1, Mathlib v4.37.0-rc1 commit 31ce06ea):
 cd lean
 lake exe cache get
 lake build
-lake env lean CollatzLean/AxiomReport.lean
-python3 skripte/check_axioms.py
+lake env lean CollatzLean/AxiomReport.lean > axioms.txt
+python3 skripte/check_axioms.py axioms.txt CollatzLean/AxiomReport.lean
 ```
 
 Expected: build without errors; 34 entries in `AxiomReport.lean`, each depending only on `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no `native_decide`, no own axiom.
