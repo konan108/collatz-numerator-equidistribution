@@ -231,7 +231,7 @@ The following results of the parent manuscript are archived under `supplement/`.
 
 ## 10. Reproduction
 
-Repository: https://github.com/konan108/collatz-numerator-equidistribution, commit `<COMMIT>`.
+Repository: https://github.com/konan108/collatz-numerator-equidistribution, commit `3ab9a66` (Lean sources; later commits change only text and records).
 
 ```
 lake exe cache get

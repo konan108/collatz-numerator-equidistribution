@@ -3,16 +3,47 @@
   "package": "initial import from collatz_v20rc5.zip (lean/)",
   "lean_toolchain": "leanprover/lean4:v4.35.0-rc4",
   "mathlib_rev": "95142c9c4fdb4ff9632553901cfc82d5c84a8ad4",
-  "modules": ["Binomial", "CycleEquation", "Equidistribution", "Primitive", "RationalCycles", "ReturnFormula", "TraceLattice"],
+  "modules": [
+    "Binomial",
+    "CycleEquation",
+    "Equidistribution",
+    "Primitive",
+    "RationalCycles",
+    "ReturnFormula",
+    "TraceLattice"
+  ],
   "axiom_report": "CollatzLean/AxiomReport.lean (25 entries, unchanged from v20-rc4 Axioms.lean)",
   "paper_statements": {
     "Theorem 1 (all words)": "Collatz.equidistribution",
     "Theorem 1 (primitive)": "Collatz.equidistribution_prim",
-    "Return formula": ["Collatz.return_formula", "Collatz.return_formula_words"],
-    "Lemma 2 (counting form)": ["Collatz.trace_lattice_count", "Collatz.card_fixed_of_not_dvd"],
-    "Rotation": ["Collatz.rotation", "Collatz.rotation_dvd_iff", "Collatz.gcd_rotation"],
-    "Periodic words": ["Collatz.gcd_power", "Collatz.beta_mul_Delta_power"]
+    "Return formula": [
+      "Collatz.return_formula",
+      "Collatz.return_formula_words"
+    ],
+    "Lemma 2 (counting form)": [
+      "Collatz.trace_lattice_count",
+      "Collatz.card_fixed_of_not_dvd"
+    ],
+    "Rotation": [
+      "Collatz.rotation",
+      "Collatz.rotation_dvd_iff",
+      "Collatz.gcd_rotation"
+    ],
+    "Periodic words": [
+      "Collatz.gcd_power",
+      "Collatz.beta_mul_Delta_power"
+    ]
   },
-  "not_formalized": ["trace form of Lemma 2", "Corollary 3", "lattice index in the definition of Lambda_d", "Example 4 (computer-assisted)"],
-  "build_status": "pending: first CI run on GitHub (last local audit: v20-rc4, 18 Oct 2026, green)"
+  "not_formalized": [
+    "trace form of Lemma 2",
+    "Corollary 3",
+    "lattice index in the definition of Lambda_d",
+    "Example 4 (computer-assisted)"
+  ],
+  "build_status": {
+    "ci": "green: Lean Action CI run 46183890686 (build, axiom report, check_axioms.py), https://github.com/konan108/collatz-numerator-equidistribution/actions/runs/46183890686",
+    "local": "green: author's Windows 11 PC, 28.11.2026 ~20:55; 'Build completed successfully (2497 jobs)'; 25/25 axiom entries [propext, Classical.choice, Quot.sound]",
+    "warnings": "style/deprecation/module-system linter warnings only (e.g. if_true -> ite_true, unused simp args, unused section variables); no sorry"
+  },
+  "commit": "3ab9a668156d9aa93bb2fa16cbec5c7dff7a6e93"
 }
