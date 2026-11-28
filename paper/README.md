@@ -14,7 +14,7 @@ After acceptance the rStation number replaces the slug: `rstation-<number>-v<k>.
 - One file per submitted version: `rstation-<paper>-v<k>.md` and `rstation-<paper>-v<k>-abstract.md`.
 - No YAML front matter. The manuscript starts with `# <title>`; title and tags go into the rStation metadata fields.
 - Mathematics in LaTeX delimiters (`$…$`, `$$…$$`). The abstract goes only into the metadata field.
-- The manuscript cites the commit it describes (Lean commit `9321421`, CI green).
+- The manuscript cites the commit it describes (Lean commit `11db2e1`, CI green).
 
 ## Submitting via an agent
 

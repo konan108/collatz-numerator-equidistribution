@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28T23:10+01:00",
+  "package": "style-linter cleanup",
+  "previous_record": "2026-11-28_2235.json (commit 9321421, module system)",
+  "commit": "11db2e1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "changes": [
+    "unused simp arguments removed (List.count_cons, add_comm, List.append_nil x2)",
+    "`<;>` replaced by `;` where only one goal remains (4 places)",
+    "deprecated if_neg -> ite_eq_right (Binomial.lean, 2 places)",
+    "`omit [NeZero d] in` for 12 lemmas that do not use the section variable"
+  ],
+  "statements_changed": "none",
+  "build_status": {
+    "ci": "green: runs 46189115519 (f48c3ca), 46189464809 (1585310), 46189744205 (11db2e1); final run: 0 warnings in CollatzLean, 25/25 axiom entries [propext, Classical.choice, Quot.sound]",
+    "local": "pending"
+  }
+}
