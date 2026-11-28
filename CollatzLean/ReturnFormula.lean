@@ -56,6 +56,7 @@ lemma affine_F (h2 : Nat.Coprime 2 d) : ∀ (ω : List Bool) (x : ZMod d),
       _ = (3 : ZMod d) ^ ones ω * (2 * stepZ h2 b x) + 2 * (beta ω : ZMod d) := by ring
       _ = _ := by rw [hs]; cases b <;> simp [bit, pow_add]; ring
 
+omit [NeZero d] in
 /-- If `d ∣ Δ_ω`, then `F_ω` is the translation by `β_ω / 2^L`; it fixes `x` iff `d ∣ β_ω`. -/
 lemma fixed_iff (h2 : Nat.Coprime 2 d) (ω : List Bool) (hd : (d : ℤ) ∣ Delta ω) (x : ZMod d) :
     F h2 ω x = x ↔ (d : ℤ) ∣ beta ω := by
