@@ -17,10 +17,10 @@ Erwartet: Build ohne Fehler; 34 Einträge, jeweils nur `[propext, Classical.choi
 | Rückkehrformel (§2) | `return_formula`, `return_formula_words` | Fixpunkt-Zählform, nicht Matrixspur |
 | Lemma 2 | `trace_lattice_count`, `card_fixed_of_not_dvd` (TraceLattice.lean) | Zählform; für jede Primzahl `p` teilerfremd zu 2 (auch `p = 3`); Spurform auf V nicht formalisiert |
 | Korollar 3 | – | nicht formalisiert |
-| Korollar 4(1): `C(a)`, geschlossene Form, `C(a) = β_{ω(a)}`, Bijektion | `Csyr`, `Csyr_eq_sum`, `compWord`, `beta_compWord`, `compWord_injective`, `exists_compWord` (Transfer.lean) | vollständig; Kompositionen = Mathlibs `Composition L` |
-| Korollar 4(2), alle Wörter | `dvd_beta_rotate`, `double_count`, `transfer`, `Ncomp_mul` | vollständig (`k ≥ 1`) |
-| Korollar 4(2), primitiv | – | nicht formalisiert (Primitivität unter `ω` und Rotation) |
-| Korollar 4(3), alle Wörter | `equidistribution_comp` | vollständig, mit demselben κ wie Theorem 1 |
+| Korollar 4(1) ohne Primitivitätsaussage: `C(a)`, geschlossene Form, `C(a) = β_{ω(a)}`, Bijektion | `Csyr`, `Csyr_eq_sum`, `compWord`, `beta_compWord`, `compWord_injective`, `exists_compWord` (Transfer.lean) | vollständig; Kompositionen = Mathlibs `Composition L`, gefiltert nach Blockzahl `k`; die Primitivitätsaussage ist nicht formalisiert |
+| Korollar 4(2), alle Wörter | `dvd_beta_rotate`, `double_count`, `transfer`, `Ncomp_mul` | Produktidentitäten vollständig; `double_count` nur mit `d ∣ Δ`, `transfer` und `Ncomp_mul` mit `k ≥ 1`, jeweils ohne `ggT(d,6)=1`. Quotientenform und `N_comp = binom(L-1,k-1)` folgen elementar (Division durch `L ≥ 1`), keine eigenen Deklarationen |
+| Korollar 4(2), primitiv | – | nicht formalisiert (Primitivität unter `ω` und Rotation, primitive Produkt- und Quotientenform) |
+| Korollar 4(3), alle Wörter | `equidistribution_comp` | vollständig, mit demselben κ wie Theorem 1; Hypothesen wie `equidistribution` (`Nat.Coprime 6 d`, `NeZero d`, `0 < a < b < 1`) |
 | Korollar 4(3), primitiv | – | nicht formalisiert |
 | Beispiel 5 | – | rechnergestützt (exakte Ganzzahlen, Intervallarithmetik), `supplement/scripts/` |
 | Rotation (§2) | `rotation`, `rotation_dvd_iff`, `gcd_rotation` | ganzzahlige Fassung |

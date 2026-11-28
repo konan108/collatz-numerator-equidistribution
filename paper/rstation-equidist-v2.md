@@ -11,7 +11,7 @@ We prove four statements.
 - **Corollary 3.** Consequently, the weighted zero-residue errors on $\Lambda_p$ determine the spectral radius of that operator. Exact counts give rigorous lower bounds (Example 5).
 - **Corollary 4.** The positive compositions of $L$ into $k$ parts (the valuation vectors of $k$ accelerated Syracuse steps with $L$ halvings in total) carry exactly the same zero-residue proportion as the parity words. So Theorem 1 holds verbatim for Syracuse numerators.
 
-Theorem 1 (both statements) and Corollary 4 for all words are formalized in Lean 4 with Mathlib. An entropy conjecture for growing divisors appears only as a remark (Section 6). The census of $3x+q$ cycles and the experiments of the parent manuscript are supplementary material (Section 8).
+Theorem 1 (both statements) and the product identities of Corollary 4 for all words are formalized in Lean 4 with Mathlib; the primitive parts of Corollary 4 are proved on paper only (Section 5). An entropy conjecture for growing divisors appears only as a remark (Section 6). The census of $3x+q$ cycles and the experiments of the parent manuscript are supplementary material (Section 8).
 
 **What this note does not do.**
 - It proves nothing about the absence of cycles, and nothing about divergent orbits.
@@ -77,16 +77,16 @@ $$
 the numerator of $k$ accelerated Syracuse steps $x\mapsto(3x+1)/2^{a_j}$ (rStation paper 8, §1). Let $\mathcal C_{L,k}$ be the set of these compositions, so $|\mathcal C_{L,k}|=\binom{L-1}{k-1}$. Let $1\le k\le L$ and $d\mid\Delta_{L,k}$ with $\gcd(d,6)=1$.
 
 1. The map $a\mapsto\omega(a)=1\,0^{a_0-1}\,1\,0^{a_1-1}\cdots1\,0^{a_{k-1}-1}$ is a bijection from $\mathcal C_{L,k}$ onto $\{\omega\in\Omega_{L,k}:\omega_0=1\}$, with $C(a)=\beta_{\omega(a)}$. It maps primitive compositions exactly onto primitive words.
-2. $L\cdot\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}=k\cdot A_d(L,k)$, equivalently
+2. $L\cdot\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}=k\cdot A_d(L,k)$. Since $\binom{L-1}{k-1}>0$, this is equivalent to
 $$
 \frac{\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}}{\binom{L-1}{k-1}}=\frac{A_d(L,k)}{\binom Lk}.
 $$
-The same identity holds with primitive compositions and primitive words on both sides.
+Let $\mathcal C^{\rm prim}_{L,k}$ be the primitive compositions. The product identities $L\cdot\#\{a\in\mathcal C^{\rm prim}_{L,k}:d\mid C(a)\}=k\cdot A^{\rm prim}_d(L,k)$ and $L\cdot|\mathcal C^{\rm prim}_{L,k}|=k\cdot N^{\rm prim}_{L,k}$ hold for all $1\le k\le L$. If $N^{\rm prim}_{L,k}>0$, which is the case for $1\le k<L$ and for $k=L=1$, the ratio form holds with primitive compositions and primitive words on both sides. For $k=L\ge2$ both primitive sets are empty, and only the product identities are meaningful.
 3. Consequently, Theorem 1 holds for compositions: under its hypotheses,
 $$
 \Bigl|\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}-\tfrac1d\tbinom{L-1}{k-1}\Bigr|\le(L+1)\,\kappa^L\tbinom{L-1}{k-1},
 $$
-with the same $\kappa$. The primitive version holds with $\kappa'$.
+with the same $\kappa$. The primitive version $\bigl|\#\{a\in\mathcal C^{\rm prim}_{L,k}:d\mid C(a)\}-\tfrac1d|\mathcal C^{\rm prim}_{L,k}|\bigr|\le(L+1)\,\kappa'^L\,|\mathcal C^{\rm prim}_{L,k}|$ holds with $\kappa'$.
 
 **Example 5 (certified lower bounds).**
 - Method: we computed $A_p(L,k)$ exactly for all $(L,k)\in\Lambda_p$ with $L\le200$, by dynamic programming over the translation part of $F_\omega$ in integer arithmetic. We then evaluated Corollary 3(2) at $z=r=\gamma/(1-\gamma)$, $\gamma=\log_32$, in interval arithmetic.
@@ -136,9 +136,9 @@ because $(1+r)^Lr^{-k}=\bigl((k/L)^k(1-k/L)^{L-k}\bigr)^{-1}$ and $\binom Lk(k/L
 
 ### Theorem 1, primitive words
 
-A non-primitive word is a repetition $(\omega')^m$, $m\ge2$, so $m$ divides both $L$ and $k$. The base word has length $e=L/m\le L/2$ and $ke/L$ ones. With the binary entropy $h$ and $\binom n{\alpha n}\le2^{h(\alpha)n}$, the number $P$ of non-primitive words satisfies
+A non-primitive word is a repetition $(\omega')^m$ with $m\ge2$, so $m$ divides $\gcd(L,k)$. The base word $\omega'$ has length $L/m\le L/2$ and $k/m$ ones. With the binary entropy $h$ and $\binom n{\alpha n}\le2^{h(\alpha)n}$, the number $P$ of non-primitive words satisfies
 $$
-P\le\sum_{e\mid L,\ e\le L/2}\binom{e}{ke/L}\le L\,2^{h(k/L)L/2},\qquad N_{L,k}\ge\frac{2^{h(k/L)L}}{L+1}.
+P\le\sum_{m\mid\gcd(L,k),\ m\ge2}\binom{L/m}{k/m}\le L\,2^{h(k/L)L/2},\qquad N_{L,k}\ge\frac{2^{h(k/L)L}}{L+1}.
 $$
 Put $h_0=\min(h(a),h(b))>0$. Then $P\le L(L+1)2^{-h_0L/2}N_{L,k}$.
 
@@ -149,7 +149,7 @@ $$
 
 *Absorbing the polynomial factors.* Fix $\kappa_1$ with $\max(\kappa,2^{-h_0/2})<\kappa_1<1$.
 - There is $L_1$ such that for $L\ge L_1$: (i) $P\le N_{L,k}/2$, hence $N_{L,k}\le2N^{\rm prim}_{L,k}$; and (ii) $2\bigl((L+1)\kappa^L+L(L+1)2^{-h_0L/2}\bigr)\le(L+1)\kappa_1^L$. Then the right-hand side is at most $(L+1)\kappa_1^LN^{\rm prim}_{L,k}$.
-- For the finitely many $L<L_1$ the trivial bound $|A^{\rm prim}_d-N^{\rm prim}_{L,k}/d|\le N^{\rm prim}_{L,k}$ suffices once $(L+1)\kappa'^L\ge1$.
+- For the finitely many lengths $1\le L<L_1$ (each with finitely many $k$) the trivial bound $|A^{\rm prim}_d-N^{\rm prim}_{L,k}/d|\le N^{\rm prim}_{L,k}$ suffices once $(L+1)\kappa'^L\ge1$.
 - So $\kappa'=\max\bigl(\kappa_1,\max_{L<L_1}(L+1)^{-1/L}\bigr)<1$ works. If $N^{\rm prim}_{L,k}=0$ there is nothing to prove. $\square$
 
 ### Lemma 2
@@ -197,9 +197,9 @@ By Part 1 the right-hand count equals $\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}$. T
 
 Rotation also preserves primitivity, so the same double counting works on $R^{\rm prim}=\{\omega\in R:\omega\text{ primitive}\}$. Part 1 then identifies the words of $R^{\rm prim}$ that start with $1$ with the primitive compositions.
 
-*Part 3.* Multiply the inequality of Theorem 1 by $k/L$ and use Part 2. The primitive version follows the same way: the double counting with $d=1$ gives $L\cdot\#\{\text{primitive }a\}=k\,N^{\rm prim}_{L,k}$. $\square$
+*Part 3.* Multiply the inequality of Theorem 1 by $k/L$ and use the two product identities of Part 2. The primitive version follows the same way from the two primitive product identities; no division by $N^{\rm prim}_{L,k}$ is needed, so the empty case $k=L\ge2$ is included. $\square$
 
-*Only the zero residue class transfers.* Rotation maps the zero residue class to itself, but it permutes the nonzero classes (by multiplication with $2^{-1}3^{\omega_0}$). So Part 2 says nothing about individual nonzero residue classes.
+*Scope of the argument.* Rotation maps the zero residue class to itself, but it permutes the nonzero classes (by multiplication with $2^{-1}3^{\omega_0}$). So this argument says nothing about an individual nonzero residue class. It applies unchanged to every set of residues modulo $d$ that is invariant under multiplication by $2$ and $3$, for example $\{r:\gcd(r,d)=e\}$; such sets are not treated here.
 
 ## 5. Formal verification
 
@@ -213,15 +213,17 @@ The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses L
 | Lemma 2 (counting form; any prime $p$ prime to 2) | `Collatz.trace_lattice_count`, `Collatz.card_fixed_of_not_dvd` |
 | Rotation invariance | `Collatz.rotation`, `Collatz.rotation_dvd_iff`, `Collatz.gcd_rotation`, `Collatz.dvd_beta_rotate` |
 | Periodic words | `Collatz.gcd_power`, `Collatz.beta_mul_Delta_power` |
-| Corollary 4(1): $C(a)$, closed form, $C(a)=\beta_{\omega(a)}$, bijection | `Collatz.Csyr_eq_sum`, `Collatz.beta_compWord`, `Collatz.compWord_injective`, `Collatz.exists_compWord` |
-| Corollary 4(2), all words: double counting and transfer | `Collatz.double_count`, `Collatz.transfer`, `Collatz.Ncomp_mul` |
+| Corollary 4(1) without the primitivity statement: $C(a)$, closed form, $C(a)=\beta_{\omega(a)}$, bijection | `Collatz.Csyr_eq_sum`, `Collatz.beta_compWord`, `Collatz.compWord_injective`, `Collatz.exists_compWord` |
+| Corollary 4(2), all words: the product identities (double counting, transfer, $L\cdot N_{\rm comp}=k\binom Lk$) | `Collatz.double_count`, `Collatz.transfer`, `Collatz.Ncomp_mul` |
 | Corollary 4(3), all words | `Collatz.equidistribution_comp` |
 | Cycle equation, positive cycles, Lagarias correspondence | `Collatz.cycle_equation`, `Collatz.positive_cycle_iff`, `Collatz.rational_forward`, `Collatz.rational_converse` |
 
 **Axioms and CI.**
 - All 34 entries of `CollatzLean/AxiomReport.lean` depend only on `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no `native_decide` and no own axiom.
 - The CI workflow builds the library on every push and checks the axiom report automatically.
-- In Corollary 4, compositions are Mathlib's `Composition L`. The Lean count `Ncomp L k` is linked to $\binom{L-1}{k-1}$ by `Ncomp_mul`, $L\cdot N_{\rm comp}=k\binom Lk$.
+- In Corollary 4, compositions are Mathlib's `Composition L`, filtered by the number of blocks. The Lean count `Ncomp L k` is linked to $\binom{L-1}{k-1}$ by `Ncomp_mul`, $L\cdot N_{\rm comp}=k\binom Lk$.
+- The ratio form of Corollary 4(2) and the closed form $N_{\rm comp}=\binom{L-1}{k-1}$ are elementary consequences of these product identities (division by $L\ge1$). They are not separate Lean declarations.
+- Hypotheses: `double_count` needs only $d\mid\Delta$, and `transfer` needs $k\ge1$ and $d\mid\Delta$; neither needs $\gcd(d,6)=1$. `equidistribution_comp` has the hypotheses of `equidistribution`: $\gcd(6,d)=1$, $d\ne0$ and $0<a<b<1$, so it also allows $d=1$.
 
 **Where the Lean proof differs from the printed proof.**
 - Theorem 1 uses a norm bound and compactness instead of the spectral radius, and roots of unity instead of a Cauchy integral.
@@ -230,7 +232,7 @@ The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses L
 
 **Not formalized.**
 - The trace form of Lemma 2 (identification with the matrix trace and removal of the constants) and Corollary 3.
-- The primitive half of Corollary 4: preservation of primitivity by $\omega$ and by rotation, and the primitive transfer identity.
+- The primitive half of Corollary 4: the primitivity statement of part 1, the primitive product and ratio identities of part 2, and the primitive version of part 3.
 - Example 5: computer-assisted, exact integer and interval arithmetic.
 
 The correspondence between paper statements and Lean statements is listed in `docs/LEAN_STATEMENTS.md`. It was checked by AI reviews, not by an independent human expert.
@@ -254,7 +256,7 @@ along $k=\lfloor L\gamma\rfloor$.
 **What is known.**
 - The bound fails on periodic words, so primitivity is necessary.
 - It is one precise form of the distribution hypothesis that Lagarias (1990, §3.5) suggested would suffice for the finiteness of rational cycles.
-- Theorem 1 does not reach it: even a $\kappa$ uniform in $d$ would give equidistribution only up to $d\le e^{cL}$, far below $\binom Lk$.
+- Theorem 1 does not reach it. A constant $\kappa$ uniform in $d$ would give the relative asymptotic $A_d(L,k)\sim N_{L,k}/d$ for moduli $d=d(L)$ with $d(L)(L+1)\kappa^L\to0$, that is, up to about $\kappa^{-L}$. Reaching divisors of size $\binom Lk$ would need $-\ln\kappa\ge h(\gamma)\ln2\approx0.66$. Neither the existence of a uniform $\kappa$ nor its size follows from Theorem 1.
 
 We state the conjecture only to place Theorem 1. It is not proved and not used.
 
@@ -273,9 +275,11 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 - *Modulo 7, restricted.* Paper 8 states $N_7(0;2m,4m-3)=2\binom m3$ on the alphabet $\{1,2\}$ (three valuations $1$, the others $2$; $\binom{2m}3$ compositions); here $7\mid2^{4m-3}-3^{2m}$. The proportion tends to $1/4$, while $k/L\to1/2$ is interior. This concerns the restricted ensemble only. On the unrestricted ensemble, Theorem 1 and Corollary 4 give $1/7$. The results are compatible and complementary.
 - *Check.* Both statements of paper 8 were checked by exact enumeration for odd $k\le15$ and $4\le m\le11$ (`supplement/scripts/check_transfer_v2.py`). This is a check for small parameters, not an audit of the proofs in paper 8.
 
-**rStation 216 and 218.**
-- These papers bound the reduced denominator $q$ of a rational cycle from below by $\log_2q\ge c\,n-O(\log n)$, for parity words of period $n$ that are close to one of their own shifts (few mismatches).
-- This is a lower bound of the same exponential type in $q$ as the one in Section 6. However, it holds only on that thin class of words, and the constants are far smaller: in paper 218, $c=1/1565.06\ldots$ for two-interval codings, against $\delta/\ln2\approx0.050$ in Section 6.
+**rStation 216 and 218** (216 version 1; 218 version 3, §1).
+- *Setting.* A primitive nonconstant parity word $w$ of least period $n\ge2$ with $u$ ones and $2^n-3^u>0$, its rational cycle, and the reduced denominator $q$ of that cycle; $q=1$ exactly for integer cycles.
+- *General inequality.* Paper 218, Theorem 1, bounds $z=\log_2q$ from below for a shift $h$ with $s(h)$ mismatches under the condition $M=n/\gcd(h,n)\ge s(h)+1$. The bound depends on $s$, $\gcd(h,n)$, the continued fraction of $h/\gcd(h,n)$ modulo $M$ and a constant $C$. Few mismatches alone do not give a linear rate.
+- *Exponential rate.* For unit-rotation codings by at most $k$ intervals with $n\ge2k+1$ (218, Corollary 2), together with the input (I5) $C<600\,n^{14.3}$ (from Lagarias) and the bound $t\le2\log_2n+1$ on the number of continued-fraction digits, paper 218 obtains $\log_2q\ge c_kn-O_k(\log n)$ with $c_k=1/[2k(1+8k\alpha H_{2k})]$, $\alpha=\log_23$, $H_s=\sum_{i=0}^s\alpha^i$; so $1/c_2=1565.06\ldots$. Paper 216, (18), gives $q>2^{n/1643-11}/n^{16}$ for two-interval codings.
+- *Comparison.* This is a lower bound of the same exponential type in $q$ as the one in Section 6. It holds only on the thin class of codings with a fixed number of intervals, and the constant is far smaller: $c_2=1/1565.06\ldots$ against $\delta/\ln2\approx0.050$ in Section 6.
 - So these results do not prove the conjecture on any class at its strength. They are evidence for its direction.
 
 **Armstrong's research notebook** (github.com/stgoa/collatz, commit `d99505d`).
@@ -309,7 +313,7 @@ The following results of the parent manuscript are archived under `supplement/`.
 
 - Theorem 1 and Corollary 4 are for fixed $d$; $\kappa(d,a,b)$ is not explicit. Whether $\sup_d\kappa(d,a,b)<1$ is open. Primes with short relations near the direction $\gamma$ are the natural candidates against uniformity (Example 5).
 - Only the zero residue class is treated. An extension to all residue classes modulo $d$ seems to need norm bounds for $M_z^L$ on $V$ rather than eigenvalue bounds; it is not claimed here.
-- The printed proofs of Theorem 1, Lemma 2 and Corollaries 3 and 4 have not been checked by an independent human expert. The Lean kernel checks Theorem 1, the return formula, the counting form of Lemma 2 and Corollary 4 for all words. Whether the Lean statements express the claims was compared in AI reviews.
+- The printed proofs of Theorem 1, Lemma 2 and Corollaries 3 and 4 have not been checked by an independent human expert. The Lean kernel checks Theorem 1, the return formula, the counting form of Lemma 2 and the product identities and error bound of Corollary 4 for all words. Whether the Lean statements express the claims was compared in AI reviews.
 - **AI assistance.** This work was produced with substantial assistance from Claude (Anthropic) and ChatGPT (OpenAI): literature search, arguments, code, Lean proofs, reviews and drafting. The author has no formal university training in mathematics and cannot independently verify every argument.
 
 ## 10. Reproduction

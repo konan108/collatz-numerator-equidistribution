@@ -38,4 +38,18 @@ Status legend: **L** = checked by the Lean kernel (CI green); **C** = checked by
 - The supplementary material (except the new check script).
 - v1 and the ChatGPT review.
 
-- **Literature search extended (28.11.2026):** §7 now covers the rStation record up to paper 243 (239–243 read in full; no newer versions of 8, 216, 218). No new overlap found.
+## Final corrections after the cross-review (28.11.2026, release freeze)
+
+Source: `docs/reviews/2026-11-28-chatgpt-cross-review-v2.md` (commit `161d0e2`), validated in `docs/reviews/2026-11-28-claude-cross-review-closure.md`. Text only; the Lean sources are unchanged since `40bd3b8`.
+
+| # | Place | Change | Review ID | Status |
+|---|---|---|---|---|
+| 16 | §7 | Literature search extended to the rStation record up to paper 243 (239–243 read in full; no newer versions of 8, 216, 218). No new overlap | — (validation, open point 2) | P |
+| 17 | §7 Papers 216/218 | Setting (primitive nonconstant words, $2^n-3^u>0$), condition $M\ge s(h)+1$ of 218 Theorem 1, and the exponential rate restricted to unit-rotation codings by at most $k$ intervals, $n\ge2k+1$, with input (I5) and the digit bound | XR-01 | P (from the source text) |
+| 18 | §3 Cor 4(2), (3); §4 Cor 4 Part 3 | Ratio forms only where the denominator is positive; product identities stated for all $1\le k\le L$; empty primitive case $k=L\ge2$ named; primitive error bound written out | XR-02 | P |
+| 19 | §1, §5, §9; `docs/LEAN_STATEMENTS.md` | Formalized part of Corollary 4 limited to the product identities and the error bound for all words; ratio and closed binomial form marked as elementary consequences; hypotheses of the Lean declarations listed | XR-03 | L (no Lean change) |
+| 20 | §4 primitive | Sum over $m\mid\gcd(L,k)$, $m\ge2$, with base words $\binom{L/m}{k/m}$; small lengths $1\le L<L_1$ | XR-04 | P |
+| 21 | Abstract | $p\ge5$; primitive bound with $N^{\rm prim}_{L,k}$ and $\kappa'$; certified values named as normalized spectral radii at $r=\gamma/(1-\gamma)$ | XR-05 | — |
+| 22 | §6 | Uniform $\kappa$: relative asymptotic only for $d(L)(L+1)\kappa^L\to0$; size of $-\ln\kappa$ not implied by Theorem 1 | XR-06 | P |
+| 23 | §4 after Cor 4 | "Only the zero class transfers" replaced by the scope of the argument: any residue set invariant under multiplication by 2 and 3 | XR-07 | P |
+
