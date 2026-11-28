@@ -84,16 +84,18 @@ REV-03 ist abgeschlossen: ChatGPT hat die Korrektur (exponentielles, nicht linea
 - **Nummerierung und Querverweise:** Abschnitte 1–10. Theorem 1, Lemma 2, Korollar 3, Korollar 4 und Beispiel 5 werden konsistent zitiert. Kein Verweis auf das alte „Example 4“. „Corollary 2“ und „Theorem 7“ stehen nur mit ausdrücklichem Bezug auf Paper 218 bzw. Paper 8.
 - **Lean-Tabelle:** Alle 24 in §5 genannten Deklarationen existieren in `CollatzLean/` und stehen im AxiomReport. Er hat 34 Einträge. Kein `sorry`, kein `native_decide`, kein eigenes Axiom.
 - **Lean-Quellen:** Seit `40bd3b8` unverändert (`git diff 40bd3b8 HEAD -- CollatzLean lake-manifest.json lean-toolchain lakefile* .github` ist leer). Die Angabe in §10 („later commits change only text and records“) bleibt richtig.
-- **CI:** siehe Release-Vermerk unten.
+- **CI:** grün auf `3aee0ea` (Run 46195656843), 34/34 Einträge `[propext, Classical.choice, Quot.sound]`, `check_axioms.py` OK. Prüfvermerk: `verification/2026-11-29_0015.json`.
 
 ## Zukünftige Forschung (nicht in v2)
 
 - REV-09: Formalisierung der Spurform von Lemma 2 und von Korollar 3.
 - Formalisierung der primitiven Hälfte von Korollar 4.
 - Fehlerabschätzung für alle Restklassen über Normschranken für $M_z^L$ auf $V$ (REV-08).
-- Transfer für restliche einheiteninvariante Restmengen (XR-07) als eigene Aussage.
+- Transfer für Restmengen, die unter Multiplikation mit 2 und 3 invariant sind (XR-07), als eigene Aussage.
 - Frage nach $\sup_d\kappa(d,a,b)<1$.
 
 ## Urteil
 
 **RELEASE_READY.** Alle P1- und P2-Befunde sind bestätigt und umgesetzt. Es wurde kein neues mathematisches Problem gefunden. Die Änderungen sind rein textlich. Version 2 ist eingefroren; weitere Änderungen gehören in eine spätere Version.
+
+Release-Tag: `equidist-v2` (annotiert). Für die Einreichung Raw-Links mit diesem Tag oder dem Tag-Commit verwenden.

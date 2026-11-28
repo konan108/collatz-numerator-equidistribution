@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29T00:15+01:00",
+  "package": "paper v2 release freeze: cross-review corrections XR-01..07 (text only)",
+  "previous_record": "2026-11-28_2355.json (commit 40bd3b8)",
+  "commit": "3aee0ea",
+  "lean_sources": "unchanged since 40bd3b8 (empty diff for CollatzLean/, lake-manifest.json, lean-toolchain, lakefile, .github)",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "axiom_report": "34 entries, all [propext, Classical.choice, Quot.sound]; no sorry, no native_decide, no own axiom",
+  "lean_table_check": "all 24 declarations named in paper v2 §5 exist and are listed in AxiomReport.lean",
+  "build_status": {
+    "ci": "green: run 46195656843 on 3aee0ea; 34/34 axiom entries standard; check_axioms.py OK",
+    "local": "not repeated (Lean sources unchanged)"
+  },
+  "reviews": ["docs/reviews/2026-11-28-chatgpt-cross-review-v2.md (161d0e2)", "docs/reviews/2026-11-28-claude-cross-review-closure.md"],
+  "verdict": "RELEASE_READY"
+}
