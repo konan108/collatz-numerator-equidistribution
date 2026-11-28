@@ -4,8 +4,13 @@ This folder is the canonical source for the manuscript. Edit it here, not in cop
 
 | File | Content |
 |---|---|
-| `rstation-equidist-v1.md` | Manuscript, version 1 (LaTeX math, no front matter) |
-| `rstation-equidist-v1-abstract.md` | Abstract for the metadata field |
+| `rstation-equidist-v1.md` | Manuscript, version 1 (reviewed state `3a99ba6`; kept unchanged) |
+| `rstation-equidist-v1-abstract.md` | Abstract of version 1 |
+| `rstation-equidist-v2.md` | Manuscript, version 2 (after the ChatGPT review and its validation; new Corollary 4) |
+| `rstation-equidist-v2-abstract.md` | Abstract of version 2 for the metadata field |
+| `CHANGELOG-v2.md` | Changes v1 → v2 with review IDs, reasons and verification status |
+
+Reviews: `../docs/reviews/2026-11-28-chatgpt-equidist-v1.md` (ChatGPT on v1) and `../docs/reviews/2026-11-28-claude-validation.md` (validation of that review).
 
 After acceptance the rStation number replaces the slug: `rstation-<number>-v<k>.md`.
 
