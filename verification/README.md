@@ -8,7 +8,7 @@ The CI workflow (`.github/workflows/lean_action_ci.yml`) builds the library and 
 lake env lean CollatzLean/AxiomReport.lean
 ```
 
-`skripte/check_axioms.py` fails the run if any reported theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound` (in particular `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`), or if the number of entries differs from the number of `#print axioms` lines (currently 25). The raw output is attached to each run as the artifact `axiom-report-<commit>`.
+`skripte/check_axioms.py` fails the run if any reported theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound` (in particular `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`), or if the number of entries differs from the number of `#print axioms` lines (currently 34). The raw output is attached to each run as the artifact `axiom-report-<commit>`.
 
 A green run on a commit certifies: the build succeeds and every theorem in the report uses only the three standard axioms.
 

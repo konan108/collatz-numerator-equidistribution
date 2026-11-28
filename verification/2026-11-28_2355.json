@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28T23:55+01:00",
+  "package": "paper v2: Corollary 4 (transfer to Syracuse compositions), new module CollatzLean/Transfer.lean",
+  "previous_record": "2026-11-28_2310.json (commit 11db2e1)",
+  "commit": "40bd3b8",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "new_declarations": ["Csyr", "Csyr_eq_sum", "compWord", "beta_compWord", "compWord_injective", "exists_compWord", "Delta_rotate_n", "dvd_beta_rotate", "ones_eq_card", "double_count", "Acomp", "Ncomp", "Acomp_eq", "transfer", "Ncomp_mul", "equidistribution_comp"],
+  "axiom_report": "9 new entries, 34 in total",
+  "statements_changed": "none of the existing files except CollatzLean.lean (import) and AxiomReport.lean (new entries)",
+  "not_formalized": ["primitive half of Corollary 4", "trace form of Lemma 2", "Corollary 3", "Example 5"],
+  "build_status": {
+    "ci": "green: run 46192739907 on 40bd3b8; 34/34 axiom entries [propext, Classical.choice, Quot.sound]; no warnings in CollatzLean (previous run 46192574324 on cf603d3 failed on one unsolved goal in exists_compWord_aux, fixed)",
+    "local": "pending"
+  },
+  "computations": {
+    "check_transfer_v2.py": "OK: transfer identity in 586 cases (L <= 18, d < 200, all and primitive words); paper 8 mod-5 (odd k <= 15) and mod-7 ({1,2}, 4 <= m <= 11) counts confirmed",
+    "certified_lower_bounds.py --L 200": "rerun 28.11.2026 (48 s): data/certified_lower_bounds.json reproduced byte for byte; verify_certificates.py: all certified"
+  }
+}

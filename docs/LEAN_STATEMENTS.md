@@ -1,6 +1,44 @@
-> **Note (repository layout):** In this repository the Lake project is the repository root. Read `lean/` below as the root and `Axioms.lean` as `CollatzLean/AxiomReport.lean`.
+# Paper ↔ Lean: Zuordnung für `paper/rstation-equidist-v2.md`
 
-# Lean-Formalisierung: Paper-Aussagen und Lean-Aussagen im Vergleich (Stand 18. Okt. 2026, mit Stufe 4a und Stufe 5)
+**Umgebung:** Lean 4.37.0-rc1, Mathlib `v4.37.0-rc1` (Commit `31ce06ea…`), Modulsystem. Repository-Wurzel = Lake-Projekt. Prüfen:
+
+```
+lake exe cache get
+lake build
+lake env lean CollatzLean/AxiomReport.lean
+```
+
+Erwartet: Build ohne Fehler; 34 Einträge, jeweils nur `[propext, Classical.choice, Quot.sound]` (die CI prüft das bei jedem Push).
+
+| Paper v2 | Lean (Namespace `Collatz`) | Umfang / Abweichung |
+|---|---|---|
+| Theorem 1, alle Wörter | `equidistribution` (Equidistribution.lean) | vollständig; `∃ κ` vor `∀ L k`; Hypothese `Nat.Coprime 6 d` statt `d ≥ 5` (d = 1 trivial zusätzlich erlaubt) |
+| Theorem 1, primitiv | `equidistribution_prim` (Primitive.lean) | vollständig; Zählung über `Aprim`, `Nprim` |
+| Rückkehrformel (§2) | `return_formula`, `return_formula_words` | Fixpunkt-Zählform, nicht Matrixspur |
+| Lemma 2 | `trace_lattice_count`, `card_fixed_of_not_dvd` (TraceLattice.lean) | Zählform; für jede Primzahl `p` teilerfremd zu 2 (auch `p = 3`); Spurform auf V nicht formalisiert |
+| Korollar 3 | – | nicht formalisiert |
+| Korollar 4(1): `C(a)`, geschlossene Form, `C(a) = β_{ω(a)}`, Bijektion | `Csyr`, `Csyr_eq_sum`, `compWord`, `beta_compWord`, `compWord_injective`, `exists_compWord` (Transfer.lean) | vollständig; Kompositionen = Mathlibs `Composition L` |
+| Korollar 4(2), alle Wörter | `dvd_beta_rotate`, `double_count`, `transfer`, `Ncomp_mul` | vollständig (`k ≥ 1`) |
+| Korollar 4(2), primitiv | – | nicht formalisiert (Primitivität unter `ω` und Rotation) |
+| Korollar 4(3), alle Wörter | `equidistribution_comp` | vollständig, mit demselben κ wie Theorem 1 |
+| Korollar 4(3), primitiv | – | nicht formalisiert |
+| Beispiel 5 | – | rechnergestützt (exakte Ganzzahlen, Intervallarithmetik), `supplement/scripts/` |
+| Rotation (§2) | `rotation`, `rotation_dvd_iff`, `gcd_rotation` | ganzzahlige Fassung |
+| Periodische Wörter (§2) | `gcd_power`, `beta_mul_Delta_power` | entsprechend |
+| Zyklusgleichung, positive Zyklen (§1) | `cycle_equation`, `positive_cycle_iff` | ganzzahlig; positiv genau für `k ≥ 1`, `Δ > 0` |
+| Lagarias-Korrespondenz (§6) | `rational_forward`, `rational_converse` | entsprechend |
+
+Nicht formalisiert ist außerdem die Gitterindex-Aussage `[ℤ² : K_d] = |⟨2,3⟩|`; das Paper v2 behauptet sie nicht.
+
+Diese Zuordnung ist durch KI-Reviews geprüft (ChatGPT, Claude), nicht durch einen unabhängigen menschlichen Experten. Lean bestätigt nur die rechte Spalte.
+
+---
+
+## Historisch: Zuordnung zum Elternmanuskript v20 (Nummerierung v20, Stand 18. Okt. 2026)
+
+In der folgenden Tabelle bedeuten `lean/` die Repository-Wurzel und `Axioms.lean` die Datei `CollatzLean/AxiomReport.lean`.
+
+### Lean-Formalisierung: Paper-Aussagen und Lean-Aussagen im Vergleich (Stand 18. Okt. 2026, mit Stufe 4a und Stufe 5)
 
 **Umgebung:** Lean 4.37.0-rc1, Mathlib `v4.37.0-rc1` (Commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`; bis Commit 3ab9a66: Lean 4.35.0-rc4, Mathlib `95142c9c…`) (siehe `lake-manifest.json`).
 
@@ -19,7 +57,7 @@ Erwartete Ergebnisse:
 
 Die linke Spalte gibt das Paper (v20) wieder, die rechte die Lean-Aussage in Klartext. **Abweichungen** sind fett markiert. Diese Gegenüberstellung muss ein Mensch oder eine zweite Instanz prüfen. Lean bestätigt nur die rechte Spalte.
 
-## Grundbegriffe
+### Grundbegriffe
 
 | Paper | Lean (`CycleEquation.lean`, `RationalCycles.lean`, `Primitive.lean`) |
 |---|---|
@@ -33,7 +71,7 @@ Die linke Spalte gibt das Paper (v20) wieder, die rechte die Lean-Aussage in Kla
 | N^prim_{L,k}, A^prim_d(L,k) (Theorem 3.2) | `Nprim L k` = #{ω ∈ Ω_{L,k} : ω primitiv}, `Aprim d L k` = #{ω ∈ Ω_{L,k} : ω primitiv, d \| β_ω} |
 | A_p(L,k) (Abschnitt 3.1) | #{ω ∈ Ω_{L,k} : p \| β_ω}, in Lean für alle (L,k) definiert, im Paper nur auf Λ_p benutzt |
 
-## Aussagen
+### Aussagen
 
 | Paper | Lean-Name | Lean-Aussage (Klartext) | Abweichung |
 |---|---|---|---|
@@ -62,7 +100,7 @@ Die linke Spalte gibt das Paper (v20) wieder, die rechte die Lean-Aussage in Kla
 | (Hilfsaussage) | `norm_MzMz_lt` | Für z ≠ 0 und f ≠ 0 mit Summe null: ‖M_z² f‖ < (1+\|z\|)² ‖f‖, **mit der ℓ²-Norm auf `EuclideanSpace ℂ (ZMod d)`** (in der Supremumsnorm gilt die strikte Ungleichung nicht immer) | Ersatz für „kein Eigenwert auf \|λ\| = 1+r“ |
 | (Hilfsaussage) | `coeff_extract` | Koeffizientenextraktion: Σ_{j<L+1} G(rζ^j) ζ^{j(L+1−k)} = (L+1) r^k Σ_{ω∈Ω_{L,k}} c_ω, ζ = e^{2πi/(L+1)} | – |
 
-## Nicht formalisiert
+### Nicht formalisiert
 
 - **Definition 2.1, Gitterteil:** die Definition von K_d als Kern des Homomorphismus ℤ² → (ℤ/dℤ)^×, (L,k) ↦ 2^L 3^{−k}, die Untergruppen- und Indexaussage [ℤ² : K_d] = \|⟨2,3⟩\| und die Definition von Λ_d als Teil im Kegel. In Lean wird unmittelbar die äquivalente Teilbarkeitsbedingung d \| 2^L − 3^k für nichtnegative L, k verwendet.
 - **Theorem 2.3, 2-adischer Teil** (x_ω ∈ ℤ₂ ist die eindeutige 2-adische Zahl mit Paritätsvektor ω^∞) und die 2-adische Lesart T(x_ω) = x_{ρ(ω)} in Lemma 2.4.
@@ -72,7 +110,7 @@ Die linke Spalte gibt das Paper (v20) wieder, die rechte die Lean-Aussage in Kla
 - **Korollar 4.3** (bedingter Ausschluss), **Korollar 5.2** (3x+q-Form der Vermutung) und **Lemma 5.4** (Fenster; beruht auf Belagas Satz, der selbst nicht formalisiert ist).
 - **Bemerkungen, Vermutungen, Heuristik und alle Rechenergebnisse.**
 
-## Was die Formalisierung gezeigt hat
+### Was die Formalisierung gezeigt hat
 
 - **Kein Fehler** in den formalisierten Aussagen.
 - **Korollar 2.7:** Die Einschränkung auf k ≥ 1, Δ > 0 und positive Zyklen, die nach dem Prüfbericht vom 9. Okt. ergänzt wurde, ist auch in Lean nötig. Die Lean-Fassung hat genau diese Voraussetzungen.

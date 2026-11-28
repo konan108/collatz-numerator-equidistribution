@@ -6,7 +6,8 @@ The folder layout is that of the parent package: run all commands **from this fo
 
 | Paper reference | What | Main files |
 |---|---|---|
-| Example 4 (certified lower bounds) | exact traces, interval arithmetic, exact re-check | `scripts/certified_lower_bounds.py --L 200`, `scripts/verify_certificates.py`, `data/certified_lower_bounds.json`, `tables/certified.tex` |
+| Paper v2, Corollary 4 and §7 (paper 8 statements), small parameters | exact enumeration | `scripts/check_transfer_v2.py` (run from the repository root or here; exit code 0 = all checks pass) |
+| Example 5 of v2 / Example 4 of v1 (certified lower bounds) | exact traces, interval arithmetic, exact re-check | `scripts/certified_lower_bounds.py --L 200`, `scripts/verify_certificates.py`, `data/certified_lower_bounds.json`, `tables/certified.tex` |
 | Sec. 8: exact divisor counts | meet-in-the-middle counts, Poisson check | `scripts/exp2_maxgcd.py`, `exp1_fluctuations.py`, `exp4_otherk.py`, `primitive.py`, `data/exp1..exp5*` |
 | Sec. 8: census of 3x+q cycles (q < 60000, L ≤ 1000) | Belaga window, complete census, C cross-check, OEIS A226607 comparison | `scripts/exp8_3xq_complete.py`, `exp12_targeted_window.py`, `c/census.c`, `scripts/run_census.py`, `compare_census.py`, `compare_oeis_a226607.py`, `data/exp8_*`, `data/exp12_*`, `data/census_c_*` |
 | Sec. 8: model prediction (7629.5 vs 7605) | random model without free parameters | `scripts/exp11_model_prediction.py` |
