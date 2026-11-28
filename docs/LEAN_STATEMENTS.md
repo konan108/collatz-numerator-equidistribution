@@ -2,7 +2,7 @@
 
 # Lean-Formalisierung: Paper-Aussagen und Lean-Aussagen im Vergleich (Stand 18. Okt. 2026, mit Stufe 4a und Stufe 5)
 
-**Umgebung:** Lean 4.35.0-rc4, Mathlib-Commit `95142c9c4fdb4ff9632553901cfc82d5c84a8ad4` (siehe `lake-manifest.json`).
+**Umgebung:** Lean 4.37.0-rc1, Mathlib `v4.37.0-rc1` (Commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`; bis Commit 3ab9a66: Lean 4.35.0-rc4, Mathlib `95142c9c…`) (siehe `lake-manifest.json`).
 
 **Nachprüfen** (im Lake-Projektordner `lean/` des Archivs; `lean/CollatzLean/` enthält nur die mathematischen Module):
 

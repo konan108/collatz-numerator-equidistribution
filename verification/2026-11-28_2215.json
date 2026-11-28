@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28T22:15+01:00",
+  "package": "toolchain update to Lean v4.37.0-rc1 / Mathlib v4.37.0-rc1 (same as konan108/collatz-h-lean)",
+  "previous_record": "2026-11-28_2130.json (commit 3ab9a66, Lean v4.35.0-rc4, CI and local build green)",
+  "commit": "6ec7f22",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "changes": [
+    "lean-toolchain, lakefile.toml (mathlib rev v4.37.0-rc1, scope leanprover-community), lake-manifest.json taken from collatz-h-lean",
+    "Equidistribution.lean: continuous_finset_sum -> continuous_finsetSum (removed in new Mathlib; first CI run 46184641372 failed on it)",
+    "Equidistribution.lean: if_true/if_false -> ite_true/ite_false (deprecated)"
+  ],
+  "statements_changed": "none; AxiomReport.lean unchanged (25 entries)",
+  "build_status": {
+    "ci": "green: Lean Action CI run 46184851027 on 6ec7f22 (build, axiom report, check_axioms.py), https://github.com/konan108/collatz-numerator-equidistribution/actions/runs/46184851027",
+    "local": "not yet repeated on the new toolchain"
+  }
+}

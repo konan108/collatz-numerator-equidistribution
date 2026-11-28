@@ -33,7 +33,7 @@ Not formalized: the trace form of Lemma 2, Corollary 3 (spectral radius from the
 
 ## Build
 
-Lean `leanprover/lean4:v4.35.0-rc4`, Mathlib commit pinned in `lake-manifest.json`.
+Lean `leanprover/lean4:v4.37.0-rc1`, Mathlib `v4.37.0-rc1` (commit `31ce06ea`), pinned in `lake-manifest.json`.
 
 ```
 lake exe cache get
