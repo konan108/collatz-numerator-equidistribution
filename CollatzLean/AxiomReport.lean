@@ -25,3 +25,12 @@ import CollatzLean
 #print axioms Collatz.gcd_rotation
 #print axioms Collatz.gcd_power
 #print axioms Collatz.equidistribution_prim
+#print axioms Collatz.Csyr_eq_sum
+#print axioms Collatz.beta_compWord
+#print axioms Collatz.compWord_injective
+#print axioms Collatz.exists_compWord
+#print axioms Collatz.dvd_beta_rotate
+#print axioms Collatz.double_count
+#print axioms Collatz.transfer
+#print axioms Collatz.Ncomp_mul
+#print axioms Collatz.equidistribution_comp
