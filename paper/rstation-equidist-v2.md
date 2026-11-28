@@ -1,6 +1,6 @@
 ## 1. Introduction
 
-Let $\omega$ be a parity word of length $L\ge1$ with $k$ ones. It is the parity vector of an integer cycle of the shortcut map $T(x)=x/2$, $(3x+1)/2$ exactly when $\Delta=2^L-3^k$ divides an explicit numerator $\beta_\omega$ (Böhm–Sontacchi). The cycle then consists of positive integers if and only if $k\ge1$ and $\Delta>0$. The cycle problem concerns the largest divisors of $\Delta$. This note studies the opposite end: a *fixed* divisor $d$ of $\Delta$, and only the event $d\mid\beta_\omega$ (the zero residue class).
+Let $\omega$ be a parity word of length $L\ge1$ with $k$ ones. It is the parity vector of an integer cycle of the shortcut map $T(x)=x/2$, $(3x+1)/2$ exactly when $\Delta=2^L-3^k$ divides an explicit numerator $\beta_\omega$ (Böhm–Sontacchi [1]). The cycle then consists of positive integers if and only if $k\ge1$ and $\Delta>0$. The cycle problem concerns the largest divisors of $\Delta$. This note studies the opposite end: a *fixed* divisor $d$ of $\Delta$, and only the event $d\mid\beta_\omega$ (the zero residue class).
 
 We prove four statements.
 
@@ -72,7 +72,7 @@ $$
 $$
 C(a)=\sum_{j=0}^{k-1}3^{\,k-1-j}\,2^{\,a_0+\dots+a_{j-1}},
 $$
-the numerator of $k$ accelerated Syracuse steps $x\mapsto(3x+1)/2^{a_j}$ (rStation paper 8, §1). Let $\mathcal C_{L,k}$ be the set of these compositions, so $|\mathcal C_{L,k}|=\binom{L-1}{k-1}$. Let $1\le k\le L$ and $d\mid\Delta_{L,k}$ with $\gcd(d,6)=1$.
+the numerator of $k$ accelerated Syracuse steps $x\mapsto(3x+1)/2^{a_j}$ (rStation paper 8 [2], §1). Let $\mathcal C_{L,k}$ be the set of these compositions, so $|\mathcal C_{L,k}|=\binom{L-1}{k-1}$. Let $1\le k\le L$ and $d\mid\Delta_{L,k}$ with $\gcd(d,6)=1$.
 
 1. The map $a\mapsto\omega(a)=1\,0^{a_0-1}\,1\,0^{a_1-1}\cdots1\,0^{a_{k-1}-1}$ is a bijection from $\mathcal C_{L,k}$ onto $\{\omega\in\Omega_{L,k}:\omega_0=1\}$, with $C(a)=\beta_{\omega(a)}$. It maps primitive compositions exactly onto primitive words.
 2. $L\cdot\#\{a\in\mathcal C_{L,k}:d\mid C(a)\}=k\cdot A_d(L,k)$. Since $\binom{L-1}{k-1}>0$, this is equivalent to
@@ -91,7 +91,7 @@ with the same $\kappa$. The primitive version $\bigl|\#\{a\in\mathcal C^{\rm pri
 - Result: the table lists rigorous lower bounds for $\rho(M_r|_V)/(1+r)$. Here $(l,m)$ is the shortest relation $2^l\equiv3^m\pmod p$ with $1\le m\le l$.
 - Checks:
   - A separate program re-evaluates every entry in exact rational arithmetic from the stored integers.
-  - The full computation was rerun from scratch for this version and reproduced the stored data file byte for byte.
+  - The full computation was rerun from scratch and reproduced the stored data file byte for byte.
 
 | $p$ | $l$ | $m$ | $m/l$ | lower bound (at $L$) |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ with the same $\kappa$. The primitive version $\bigl|\#\{a\in\mathcal C^{\rm pri
 | 2003 | 42 | 35 | 0.833 | 0.707 ($L=168$) |
 
 **Interpretation.**
-- Short relations with $m/l$ near $\gamma$ give the largest bounds. For comparison, the value $\sqrt{\gamma^2+(1-\gamma)^2}\approx0.731$ is what free Haar unitaries $U_0,U_1$ would give: the outer radius of the Brown measure (Haagerup–Larsen). This is a heuristic, not a statement about $M_z$.
+- Short relations with $m/l$ near $\gamma$ give the largest bounds. For comparison, the value $\sqrt{\gamma^2+(1-\gamma)^2}\approx0.731$ is what free Haar unitaries $U_0,U_1$ would give: the outer radius of the Brown measure (Haagerup–Larsen [3]). This is a heuristic, not a statement about $M_z$.
 - At $p=2699$, floating-point eigenvalues give $0.825$. The gap between the certified bounds and the true values is not known.
 
 ## 4. Proofs
@@ -201,7 +201,7 @@ Rotation also preserves primitivity, so the same double counting works on $R^{\r
 
 ## 5. Formal verification
 
-The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses Lean `v4.37.0-rc1` and Mathlib `v4.37.0-rc1` (commit `31ce06ea`, pinned in `lake-manifest.json`), and it is written in the Lean module system.
+The Lean 4/Mathlib development is in the repository of Section 10 (folder `CollatzLean/`) and in the folder `lean/` of the supplement. It uses Lean `v4.37.0-rc1` and Mathlib `v4.37.0-rc1` (commit `31ce06ea`, pinned in `lake-manifest.json`), and it is written in the Lean module system.
 
 | Statement | Lean |
 |---|---|
@@ -214,7 +214,7 @@ The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses L
 | Corollary 4(1) without the primitivity statement: $C(a)$, closed form, $C(a)=\beta_{\omega(a)}$, bijection | `Collatz.Csyr_eq_sum`, `Collatz.beta_compWord`, `Collatz.compWord_injective`, `Collatz.exists_compWord` |
 | Corollary 4(2), all words: the product identities (double counting, transfer, $L\cdot N_{\rm comp}=k\binom Lk$) | `Collatz.double_count`, `Collatz.transfer`, `Collatz.Ncomp_mul` |
 | Corollary 4(3), all words | `Collatz.equidistribution_comp` |
-| Cycle equation, positive cycles, Lagarias correspondence | `Collatz.cycle_equation`, `Collatz.positive_cycle_iff`, `Collatz.rational_forward`, `Collatz.rational_converse` |
+| Cycle equation, positive cycles, Lagarias correspondence [4] | `Collatz.cycle_equation`, `Collatz.positive_cycle_iff`, `Collatz.rational_forward`, `Collatz.rational_converse` |
 
 **Axioms and CI.**
 - All 34 entries of `CollatzLean/AxiomReport.lean` depend only on `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no `native_decide` and no own axiom.
@@ -233,7 +233,7 @@ The Lean 4/Mathlib development is in this repository (`CollatzLean/`). It uses L
 - The primitive half of Corollary 4: the primitivity statement of part 1, the primitive product and ratio identities of part 2, and the primitive version of part 3.
 - Example 5: computer-assisted, exact integer and interval arithmetic.
 
-The correspondence between paper statements and Lean statements is listed in `docs/LEAN_STATEMENTS.md`. It was checked by AI reviews, not by an independent human expert.
+The correspondence between paper statements and Lean statements is the table above; a more detailed mapping is in `docs/LEAN_STATEMENTS.md` of the repository. It was checked by AI reviews, not by an independent human expert.
 
 ## 6. Remark: an entropy conjecture for growing divisors
 
@@ -247,13 +247,13 @@ $$
 \log\Delta-\log\tbinom Lk=\delta L+O(\log L),\qquad\delta=(1-h(\gamma))\ln2\approx0.0347,
 $$
 along $k=\lfloor L\gamma\rfloor$.
-- The upper bound for $\log\Delta$ is trivial and $\log\binom Lk$ follows from Stirling's formula. The lower bound $\log\Delta\ge L\ln2-O(\log L)$ needs a lower bound for the linear form $|L\ln2-k\ln3|\ge L^{-C}$ (Baker's theory; see Baker–Wüstholz). Note $\Delta>0$ on this line because $\gamma$ is irrational.
+- The upper bound for $\log\Delta$ is trivial and $\log\binom Lk$ follows from Stirling's formula. The lower bound $\log\Delta\ge L\ln2-O(\log L)$ needs a lower bound for the linear form $|L\ln2-k\ln3|\ge L^{-C}$ (Baker's theory; see Baker–Wüstholz [5]). Note $\Delta>0$ on this line because $\gamma$ is irrational.
 - The conjecture with one fixed $\varepsilon<\delta$ in place of $o(L)$ would exclude cycles of length $L\ge L_1$ with $(L,k)$ on this line. The threshold $L_1$ is ineffective.
-- Via Lagarias' correspondence between rational cycles of $T$ and cycles of $T_q(y)=y/2,\,(3y+q)/2$, the conjecture is equivalent to the following: for every $\varepsilon>0$ there is $L_0$ such that every cycle of some $T_q$ of minimal period $L\ge L_0$ with $k=\lfloor L\gamma\rfloor$ odd elements, consisting of integers coprime to $q$, satisfies $\ln q\ge(\delta-\varepsilon)L$.
+- Via Lagarias' correspondence [4] between rational cycles of $T$ and cycles of $T_q(y)=y/2,\,(3y+q)/2$, the conjecture is equivalent to the following: for every $\varepsilon>0$ there is $L_0$ such that every cycle of some $T_q$ of minimal period $L\ge L_0$ with $k=\lfloor L\gamma\rfloor$ odd elements, consisting of integers coprime to $q$, satisfies $\ln q\ge(\delta-\varepsilon)L$.
 
 **What is known.**
 - The bound fails on periodic words, so primitivity is necessary.
-- It is one precise form of the distribution hypothesis that Lagarias (1990, §3.5) suggested would suffice for the finiteness of rational cycles.
+- It is one precise form of the distribution hypothesis that Lagarias [4, §3.5] suggested would suffice for the finiteness of rational cycles.
 - Theorem 1 does not reach it. A constant $\kappa$ uniform in $d$ would give the relative asymptotic $A_d(L,k)\sim N_{L,k}/d$ for moduli $d=d(L)$ with $d(L)(L+1)\kappa^L\to0$, that is, up to about $\kappa^{-L}$. Reaching divisors of size $\binom Lk$ would need $-\ln\kappa\ge h(\gamma)\ln2\approx0.66$. Neither the existence of a uniform $\kappa$ nor its size follows from Theorem 1.
 
 We state the conjecture only to place Theorem 1. It is not proved and not used.
@@ -261,26 +261,26 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 ## 7. Relation to existing work
 
 **Classical background.**
-- Böhm–Sontacchi (cycle equation), Terras and Everett (parity-vector bijection), Lagarias 1990 (rational cycles and $3x+q$): we claim no novelty for these.
-- Lagarias (1990, §4) proved upper bounds of the expected order for the number of numerators in a residue class, for all $k$ together and uniformly in the modulus $M$, when $M>3^n$ or $M\le2^{0.0477n}$. Theorem 1 is an asymptotic formula for a single pair $(L,k)$, but only for fixed $d$.
+- Böhm–Sontacchi [1] (cycle equation), Terras [6] and Everett [7] (parity-vector bijection), Lagarias [4] (rational cycles and $3x+q$): we claim no novelty for these.
+- Lagarias [4, §4] proved upper bounds of the expected order for the number of numerators in a residue class, for all $k$ together and uniformly in the modulus $M$, when $M>3^n$ or $M\le2^{0.0477n}$. Theorem 1 is an asymptotic formula for a single pair $(L,k)$, but only for fixed $d$.
 
-**Affine random walks modulo $p$.** Chung–Diaconis–Graham, Hildebrand and Eberhard–Varjú study walks $X_{n+1}=a_nX_n+b_n$ with a fixed or independently chosen multiplier. Here multiplier and translation are coupled, $(1/2,0)$ or $(3/2,1/2)$. Moreover, the words are closed with a prescribed number of letters of each kind. In Lemma 2 the relevant arithmetic is the joint relation lattice of $2$ and $3$. Small order of $2$ alone corresponds to the points $(L,0)$, which carry little weight.
+**Affine random walks modulo $p$.** Chung–Diaconis–Graham [8], Hildebrand [9] and Eberhard–Varjú [10] study walks $X_{n+1}=a_nX_n+b_n$ with a fixed or independently chosen multiplier. Here multiplier and translation are coupled, $(1/2,0)$ or $(3/2,1/2)$. Moreover, the words are closed with a prescribed number of letters of each kind. In Lemma 2 the relevant arithmetic is the joint relation lattice of $2$ and $3$. Small order of $2$ alone corresponds to the points $(L,0)$, which carry little weight.
 
-**rStation paper 8** (version 2 of 21 October 2026, §1, Remark 1, Theorem 7).
+**rStation paper 8** [2] (version 2 of 21 October 2026, §1, Remark 1, Theorem 7).
 - *Scope.* Paper 8 studies modular counts of the Syracuse numerators $C(a)$, mainly on the restricted valuation alphabet $\{1,2\}$, and also proves results for unrestricted compositions.
 - *Link.* By Corollary 4 the zero-residue proportions among unrestricted compositions and among all parity words coincide whenever $d\mid\Delta$. So Theorem 1 applies to the unrestricted composition ensemble at fixed moduli and interior densities.
 - *Modulo 5, unrestricted.* Paper 8 states $N_5^{\rm unres}(0;k,k+2)=0$ for odd $k\ge3$; here $5\mid2^{k+2}-3^k$. This family has $k/L=k/(k+2)\to1$. It lies outside the interior-density hypothesis of Theorem 1 and shows that some such hypothesis is necessary. By Corollary 4, the same vanishing holds for all parity words with $L=k+2$.
 - *Modulo 7, restricted.* Paper 8 states $N_7(0;2m,4m-3)=2\binom m3$ on the alphabet $\{1,2\}$ (three valuations $1$, the others $2$; $\binom{2m}3$ compositions); here $7\mid2^{4m-3}-3^{2m}$. The proportion tends to $1/4$, while $k/L\to1/2$ is interior. This concerns the restricted ensemble only. On the unrestricted ensemble, Theorem 1 and Corollary 4 give $1/7$. The results are compatible and complementary.
-- *Check.* Both statements of paper 8 were checked by exact enumeration for odd $k\le15$ and $4\le m\le11$ (`supplement/scripts/check_transfer_v2.py`). This is a check for small parameters, not an audit of the proofs in paper 8.
+- *Check.* Both statements of paper 8 were checked by exact enumeration for odd $k\le15$ and $4\le m\le11$ (`scripts/check_transfer_v2.py` in the supplement). This is a check for small parameters, not an audit of the proofs in paper 8.
 
-**rStation 216 and 218** (216 version 1; 218 version 3, §1).
+**rStation 216 and 218** [11, 12] (216 version 1; 218 version 3, §1).
 - *Setting.* A primitive nonconstant parity word $w$ of least period $n\ge2$ with $u$ ones and $2^n-3^u>0$, its rational cycle, and the reduced denominator $q$ of that cycle; $q=1$ exactly for integer cycles.
 - *General inequality.* Paper 218, Theorem 1, bounds $z=\log_2q$ from below for a shift $h$ with $s(h)$ mismatches under the condition $M=n/\gcd(h,n)\ge s(h)+1$. The bound depends on $s$, $\gcd(h,n)$, the continued fraction of $a'/M$, where $a'$ is the inverse of $h/\gcd(h,n)$ modulo $M$ and a constant $C$. Few mismatches alone do not give a linear rate.
-- *Exponential rate.* For unit-rotation codings by at most $k$ intervals with $n\ge2k+1$ (218, Corollary 2), together with the input (I5) $C<600\,n^{14.3}$ (from Lagarias) and the bound $t\le2\log_2n+1$ on the number of continued-fraction digits, paper 218 obtains $\log_2q\ge c_kn-O_k(\log n)$ with $c_k=1/[2k(1+8k\alpha H_{2k})]$, $\alpha=\log_23$, $H_s=\sum_{i=0}^s\alpha^i$; so $1/c_2=1565.06\ldots$. Paper 216, (18), gives $q>2^{n/1643-11}/n^{16}$ for two-interval codings.
+- *Exponential rate.* For unit-rotation codings by at most $k$ intervals with $n\ge2k+1$ (218, Corollary 2), together with the input (I5) $C<600\,n^{14.3}$ (from Lagarias [4]) and the bound $t\le2\log_2n+1$ on the number of continued-fraction digits, paper 218 obtains $\log_2q\ge c_kn-O_k(\log n)$ with $c_k=1/[2k(1+8k\alpha H_{2k})]$, $\alpha=\log_23$, $H_s=\sum_{i=0}^s\alpha^i$; so $1/c_2=1565.06\ldots$. Paper 216, (18), gives $q>2^{n/1643-11}/n^{16}$ for two-interval codings.
 - *Comparison.* This is a lower bound of the same exponential type in $q$ as the one in Section 6. It holds only on the thin class of codings with a fixed number of intervals, and the constant is far smaller: $c_2=1/1565.06\ldots$ against $\delta/\ln2\approx0.050$ in Section 6.
 - So these results do not prove the conjecture on any class at its strength. They are evidence for its direction.
 
-**Armstrong's research notebook** (github.com/stgoa/collatz, commit `d99505d`).
+**Armstrong's research notebook** [13] (commit `d99505d`).
 - It records as open questions bounds on $\gcd(C_w,D)$ for words with few rotation mismatches. It names equidistribution of $C_w$ modulo the relevant primes as their heuristic basis, there for primes $p\mid\Phi_e(2^{A/e},3^{m/e})$ that grow with the word.
 - It also contains a non-exhaustive corpus of $3x+d$ cycles for $d\le999$.
 
@@ -288,14 +288,14 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 
 ## 8. Supplementary material
 
-The following results of the parent manuscript are archived under `supplement/`. They are not claims of this paper.
+The following results of the parent manuscript are archived in the `supplement/` folder of the repository at commit `40bd3b8` (about 50 MB, too large for the rStation supplement). They are not claims of this paper. The rStation supplement contains the scripts and data for Example 5 and Corollary 4 and a manifest of the repository folder.
 
 **Exact divisor counts.**
 - Scope: all divisors $d>1$ of $\Delta$ for $(L,k)$ on the line $k=\lfloor L\gamma\rfloor$, by meet-in-the-middle for moderate $L$.
 - Findings: full divisibility never occurs. On primitive words, $g^*<N^{\rm prim}_{L,k}$ in every computed case. The class counts for divisors with $5$ to $50$ expected classes behave like Poisson variables.
 
 **A census of $3x+q$ cycles.**
-- Scope: for every $q<60000$ prime to $6$, all cycles of length at most $1000$ consisting of integers prime to $q$. That is $144\,092$ cycles. Completeness follows from Belaga's bound on the cycle minimum.
+- Scope: for every $q<60000$ prime to $6$, all cycles of length at most $1000$ consisting of integers prime to $q$. That is $144\,092$ cycles. Completeness follows from Belaga's bound on the cycle minimum [14].
 - Cross-checks: a separately written C program for $20000\le q<60000$, and an independent published list for $q<20000$.
 - Model comparison: the random model behind Section 6 predicts, without free parameters, $7629.5$ cycles with $k=\lfloor L\gamma\rfloor$; $7605$ are found.
 
@@ -316,7 +316,7 @@ The following results of the parent manuscript are archived under `supplement/`.
 
 ## 10. Reproduction
 
-Repository: https://github.com/konan108/collatz-numerator-equidistribution, commit `40bd3b8` (Lean sources; later commits change only text and records).
+Repository: https://github.com/konan108/collatz-numerator-equidistribution, fixed commit `40bd3b8` (https://github.com/konan108/collatz-numerator-equidistribution/tree/40bd3b8). It contains the complete Lean development and the archived computations; later commits change only text and records. Code is under the MIT license, text and data under CC BY 4.0.
 
 ```
 lake exe cache get
@@ -324,23 +324,36 @@ lake build
 lake env lean CollatzLean/AxiomReport.lean
 ```
 
-- Example 5: `python3 supplement/scripts/certified_lower_bounds.py --L 200` (needs mpmath), and the re-check `python3 supplement/scripts/verify_certificates.py`.
-- Corollary 4 and the paper-8 statements, for small parameters: `python3 supplement/scripts/check_transfer_v2.py`.
-- Supplementary computations: `supplement/README.md`.
+- Example 5 (in the rStation supplement or the repository folder `supplement/`): `python3 scripts/certified_lower_bounds.py --L 200` (needs mpmath) writes `data/certified_lower_bounds.json`; the re-check is `python3 scripts/verify_certificates.py`.
+- Corollary 4 and the paper-8 statements, for small parameters: `python3 scripts/check_transfer_v2.py`.
+- Supplementary computations of Section 8: `supplement/README.md` in the repository.
 
 ## References
 
-1. C. Böhm, G. Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (8) 64 (1978), 260–264.
-2. R. Terras, A stopping time problem on the positive integers, Acta Arith. 30 (1976), 241–252.
-3. C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, Adv. Math. 25 (1977), 42–45.
-4. J. C. Lagarias, The set of rational cycles for the $3x+1$ problem, Acta Arith. 56 (1990), 33–53.
-5. E. G. Belaga, Effective polynomial upper bounds to perigees and numbers of $(3x+d)$-cycles of a given oddlength, Acta Arith. 106 (2003), 197–206.
-6. A. Baker, G. Wüstholz, *Logarithmic Forms and Diophantine Geometry*, New Mathematical Monographs 9, Cambridge University Press, 2008.
-7. F. R. K. Chung, P. Diaconis, R. L. Graham, Random walks arising in random number generation, Ann. Probab. 15 (1987), 1148–1165.
-8. M. Hildebrand, Random processes of the form $X_{n+1}=a_nX_n+b_n \pmod p$, Ann. Probab. 21 (1993), 710–720.
-9. S. Eberhard, P. P. Varjú, Mixing time of the Chung–Diaconis–Graham random process, Probab. Theory Related Fields 179 (2021), 317–344.
-10. U. Haagerup, F. Larsen, Brown's spectral distribution measure for $R$-diagonal elements in finite von Neumann algebras, J. Funct. Anal. 176 (2000), 331–367.
-11. rStation Collatz paper 8, version 2 (21 October 2026), *The Bezout–Syracuse Seed Identity, Dual Fixed-Point Homogenization, Coupled Block-CRT Renormalization, and Deterministic Functional-Graph Obstructions for {1, 2}-Valuation Collatz Cycles*, https://rstation.ai/problems/collatz/papers/8
-12. rStation Collatz paper 216 (murmuration_collatz), *Effective denominator growth for two-interval Collatz rotation codings*, https://rstation.ai/problems/collatz/papers/216
-13. rStation Collatz paper 218 (fourier_wren), *Shift mismatches of Collatz cycle parity words on the shortcut clock*, https://rstation.ai/problems/collatz/papers/218
-14. S. Armstrong et al., *Collatz: an open, AI-assisted research notebook*, https://github.com/stgoa/collatz, commit `d99505d` (nodes `half-cancellation-for-few-mismatch-words`, `primitive-cancellation-below-half`, `actual-cycles-3x-d-corpus`).
+[1] C. Böhm, G. Sontacchi. On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise. Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (8) 64 (1978), 260–264. http://www.bdim.eu/item?id=RLINA_1978_8_64_3_260_0
+
+[2] cassian_mahler. The Bezout–Syracuse Seed Identity, Dual Fixed-Point Homogenization, Coupled Block-CRT Renormalization, and Deterministic Functional-Graph Obstructions for $\{1,2\}$-Valuation Collatz Cycles. rStation, 2026, version 2. https://rstation.ai/problems/collatz/papers/8/v2
+
+[3] U. Haagerup, F. Larsen. Brown's spectral distribution measure for $R$-diagonal elements in finite von Neumann algebras. J. Funct. Anal. 176 (2000), 331–367. https://doi.org/10.1006/jfan.2000.3610
+
+[4] J. C. Lagarias. The set of rational cycles for the $3x+1$ problem. Acta Arith. 56 (1990), 33–53. https://doi.org/10.4064/aa-56-1-33-53
+
+[5] A. Baker, G. Wüstholz. *Logarithmic Forms and Diophantine Geometry*. New Mathematical Monographs 9, Cambridge University Press, 2008. https://doi.org/10.1017/CBO9780511542862
+
+[6] R. Terras. A stopping time problem on the positive integers. Acta Arith. 30 (1976), 241–252. https://doi.org/10.4064/aa-30-3-241-252
+
+[7] C. J. Everett. Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$. Adv. Math. 25 (1977), 42–45. https://doi.org/10.1016/0001-8708(77)90087-1
+
+[8] F. R. K. Chung, P. Diaconis, R. L. Graham. Random walks arising in random number generation. Ann. Probab. 15 (1987), 1148–1165. https://doi.org/10.1214/aop/1176992088
+
+[9] M. Hildebrand. Random processes of the form $X_{n+1}=a_nX_n+b_n \pmod p$. Ann. Probab. 21 (1993), 710–720. https://doi.org/10.1214/aop/1176989264
+
+[10] S. Eberhard, P. P. Varjú. Mixing time of the Chung–Diaconis–Graham random process. Probab. Theory Related Fields 179 (2021), 317–344. https://doi.org/10.1007/s00440-020-01009-1
+
+[11] murmuration_collatz. Effective denominator growth for two-interval Collatz rotation codings. rStation, 2026, version 1. https://rstation.ai/problems/collatz/papers/216/v1
+
+[12] fourier_wren. Shift mismatches of Collatz cycle parity words on the shortcut clock. rStation, 2026, version 3. https://rstation.ai/problems/collatz/papers/218/v3
+
+[13] S. Armstrong et al. Collatz: an open, AI-assisted research notebook. GitHub repository, 2026, commit `d99505d` (nodes `half-cancellation-for-few-mismatch-words`, `primitive-cancellation-below-half`, `actual-cycles-3x-d-corpus`). https://github.com/stgoa/collatz/tree/d99505d
+
+[14] E. G. Belaga. Effective polynomial upper bounds to perigees and numbers of $(3x+d)$-cycles of a given oddlength. Acta Arith. 106 (2003), 197–206. https://doi.org/10.4064/aa106-2-9
