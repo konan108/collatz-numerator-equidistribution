@@ -33,7 +33,7 @@ lemma stepZ_injective (h2 : Nat.Coprime 2 d) (h3 : Nat.Coprime 3 d) (b : Bool) :
   · simpa using h
   · have hu : IsUnit (3 : ZMod d) := by
       have := (ZMod.unitOfCoprime 3 h3).isUnit; simpa [ZMod.unitOfCoprime] using this
-    simp only [if_true, pow_one] at h
+    simp only [ite_true, pow_one] at h
     exact hu.mul_left_cancel (by linear_combination h)
 
 /-- `U_b g = g ∘ step_b` as a linear map. -/
@@ -102,7 +102,7 @@ lemma stepZ_comm (h2 : Nat.Coprime 2 d) (x : ZMod d) :
     have : ((ZMod.unitOfCoprime 2 h2 : (ZMod d)ˣ) : ZMod d) *
         (((ZMod.unitOfCoprime 2 h2)⁻¹ : (ZMod d)ˣ) : ZMod d) = 1 := Units.mul_inv _
     simpa [ZMod.unitOfCoprime] using this
-  simp only [stepZ, bit, if_true, Bool.false_eq_true, if_false, pow_one, pow_zero, one_mul,
+  simp only [stepZ, bit, ite_true, Bool.false_eq_true, ite_false, pow_one, pow_zero, one_mul,
     Int.cast_one, Int.cast_zero, add_zero]
   linear_combination (-(((ZMod.unitOfCoprime 2 h2)⁻¹ : (ZMod d)ˣ) : ZMod d)) * h2h
 
@@ -191,7 +191,7 @@ lemma exists_theta (h2 : Nat.Coprime 2 d) (h3 : Nat.Coprime 3 d) (r1 r2 : ℝ) (
   let Z : Set ℂ := {z | r1 ≤ ‖z‖ ∧ ‖z‖ ≤ r2}
   let S : Set (Ed d) := {f | ∑ x, f x = 0 ∧ ‖f‖ = 1}
   have hsumc : Continuous (fun f : Ed d => ∑ x, f x) :=
-    continuous_finset_sum _ (fun x _ => PiLp.continuous_apply 2 _ x)
+    continuous_finsetSum _ (fun x _ => PiLp.continuous_apply 2 _ x)
   have hZ : IsCompact Z := by
     apply Metric.isCompact_of_isClosed_isBounded
     · exact (isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const)
@@ -293,7 +293,7 @@ lemma iterate_Mz_apply (h2 : Nat.Coprime 2 d) (z : ℂ) : ∀ (L : ℕ) (g : Ed 
     rw [Function.iterate_succ_apply', Mz_apply, iterate_Mz_apply h2 z L g, iterate_Mz_apply h2 z L g,
       allWords_succ, Finset.sum_image (fun p _ q _ h => by simpa [Prod.ext_iff] using h), Finset.sum_product,
       Fintype.sum_bool]
-    simp only [F, ones_cons, if_true, Bool.false_eq_true, if_false, zero_add, Finset.mul_sum]
+    simp only [F, ones_cons, ite_true, Bool.false_eq_true, ite_false, zero_add, Finset.mul_sum]
     rw [add_comm]
     congr 1
     apply Finset.sum_congr rfl; intro ω _; ring
@@ -311,7 +311,7 @@ lemma δq_apply (x y : ZMod d) : δq x y = (if y = x then (1 : ℂ) else 0) - 1 
 
 lemma sum_δq (x : ZMod d) : ∑ y, δq x y = 0 := by
   have hd : (d : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne d
-  simp only [δq_apply, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+  simp only [δq_apply, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul]
   field_simp; ring
 
