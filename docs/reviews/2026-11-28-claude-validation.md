@@ -165,6 +165,6 @@ Nötig wären die Identifikation $\operatorname{Tr}(P_0+zP_1)^L$ mit Fixpunktzah
 ## 5. Offene Punkte vor Einreichung
 
 1. **Unabhängiges Gegenlesen von v2**, insbesondere des neuen Korollars 4 und der Formulierungen in §7. Dieser Bericht und der ChatGPT-Review sind KI-Prüfungen; ein menschliches Fachgutachten liegt nicht vor.
-2. **rStation-Papers ab Nr. 239** sind nicht durchgesehen (Archivstand 27.11.2026).
+2. ~~rStation-Papers ab Nr. 239 sind nicht durchgesehen.~~ **Erledigt 28.11.2026:** Papers 239, 240, 241, 242 v2 und 243 vollständig gelesen. Keines enthält Theorem 1, Lemma 2 oder Korollar 4. 239/240/243 behandeln rationale Trajektorien, Rauzy-Kerne und den Teilraumsatz, 241 gekappte Senkenbäume; 242 v2 ist das eigene ZR-Paper und grenzt sich bereits gegen Armstrong und 218 ab. Für 8, 216 und 218 gibt es keine neueren Versionen. §7 von v2 ist entsprechend aktualisiert.
 3. **Lokaler Build** auf dem Rechner des Autors für den v2-Stand (optional; die CI ist maßgeblich).
 4. Den **Commit im Manuskript** (`<COMMIT>`, §10) nach dem Merge eintragen.

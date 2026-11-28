@@ -37,3 +37,5 @@ Status legend: **L** = checked by the Lean kernel (CI green); **C** = checked by
 - The statements of Theorem 1, Lemma 2 and Corollary 3.
 - The supplementary material (except the new check script).
 - v1 and the ChatGPT review.
+
+- **Literature search extended (28.11.2026):** §7 now covers the rStation record up to paper 243 (239–243 read in full; no newer versions of 8, 216, 218). No new overlap found.

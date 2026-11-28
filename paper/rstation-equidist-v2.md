@@ -282,7 +282,7 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 - It records as open questions bounds on $\gcd(C_w,D)$ for words with few rotation mismatches. It names equidistribution of $C_w$ modulo the relevant primes as their heuristic basis, there for primes $p\mid\Phi_e(2^{A/e},3^{m/e})$ that grow with the word.
 - It also contains a non-exhaustive corpus of $3x+d$ cycles for $d\le999$.
 
-**Literature search.** The search (October and November 2026, rStation record up to paper 238) found no statement of Theorem 1, Lemma 2 or Corollary 4. It cannot be exhaustive, and no priority is claimed.
+**Literature search.** The search (October and November 2026, rStation record up to paper 243; papers 239–243 and the current versions of papers 8, 216 and 218 were read in full on 28 November 2026) found no statement of Theorem 1, Lemma 2 or Corollary 4. It cannot be exhaustive, and no priority is claimed.
 
 ## 8. Supplementary material
 
