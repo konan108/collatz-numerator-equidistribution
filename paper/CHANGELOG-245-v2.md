@@ -4,8 +4,8 @@ Source: public review of version 1 (accepted, three minor suggestions). Version 
 
 | # | Place | Change | Reason |
 |---|---|---|---|
-| 1 | §7, References | Bound $C<600n^{14.3}$ (input (I5) of paper 218) attributed to Lagarias 2009, Lemma 2.2(1), via paper 216, (7)–(8); new reference [13]; Armstrong → [14], Belaga → [15] | Review point 1: wrong attribution to Lagarias 1990 [4]; checked against the text of 218 v3, (I5) and reference [7] |
+| 1 | §7, References | Bound $C<600n^{14.3}$ (input (I5) of paper 218) attributed to Lagarias 2009, Lemma 2.2(1), via paper 216, (7)–(8); new reference [13]; Armstrong → [14] | Review point 1: wrong attribution to Lagarias 1990 [4]; checked against the text of 218 v3, (I5) and reference [7] |
 | 2 | §3 (return formula, Lemma 2), §4 (Step 3, Corollary 3) | Traces written as $\operatorname{Tr}\bigl((M_z|_V)^L\bigr)$, $\operatorname{Tr}\bigl((P_0+zP_1)^L\bigr)$, $\operatorname{Tr}(X^L)$ | Review point 2: notation could be read as a power of a trace |
-| 3 | §8, new Appendix A | Summaries of the excluded parent-manuscript results moved to Appendix A; §8 is a short pointer; §1 and §10 adjusted | Review point 3 |
+| 3 | §8, References | Numerical summaries of the excluded parent-manuscript results removed; §8 is a short archival pointer to `supplement/` at `40bd3b8`; Belaga (cited only there) removed; §1 and §10 adjusted | Review point 3 (option "short archival pointer"); the numbers support no result of the paper |
 
 Unchanged: title, abstract, all statements, proofs, tables, the supplement ZIP and the Lean sources.

@@ -9,7 +9,7 @@ We prove four statements.
 - **Corollary 3.** Consequently, the weighted zero-residue errors on $\Lambda_p$ determine the spectral radius of that operator. Exact counts give rigorous lower bounds (Example 5).
 - **Corollary 4.** The positive compositions of $L$ into $k$ parts (the valuation vectors of $k$ accelerated Syracuse steps with $L$ halvings in total) carry exactly the same zero-residue proportion as the parity words. So Theorem 1 holds verbatim for Syracuse numerators.
 
-Theorem 1 (both statements) and the product identities of Corollary 4 for all words are formalized in Lean 4 with Mathlib; the primitive parts of Corollary 4 are proved on paper only (Section 5). An entropy conjecture for growing divisors appears only as a remark (Section 6). The census of $3x+q$ cycles and the experiments of the parent manuscript are not part of the results (Section 8 and Appendix A).
+Theorem 1 (both statements) and the product identities of Corollary 4 for all words are formalized in Lean 4 with Mathlib; the primitive parts of Corollary 4 are proved on paper only (Section 5). An entropy conjecture for growing divisors appears only as a remark (Section 6). The census of $3x+q$ cycles and the experiments of the parent manuscript are not part of the results (Section 8).
 
 **What this note does not do.**
 - It proves nothing about the absence of cycles, and nothing about divergent orbits.
@@ -288,7 +288,7 @@ We state the conjecture only to place Theorem 1. It is not proved and not used.
 
 ## 8. Supplementary material
 
-The parent manuscript also contains exact divisor counts, a census of $3x+q$ cycles, experiments with randomised maps and floating-point spectral estimates. They are not claims of this paper and do not support any of its results. Appendix A summarises them; the data are archived in the `supplement/` folder of the repository at commit `40bd3b8`. The rStation supplement contains the scripts and data for Example 5 and Corollary 4.
+The parent manuscript also contains exact divisor counts, a census of $3x+q$ cycles, experiments with randomised maps and floating-point spectral estimates. They are not claims of this paper and do not support any of its results; scripts, data and a description are archived in the `supplement/` folder of the repository at commit `40bd3b8`. The rStation supplement contains the scripts and data for Example 5 and Corollary 4.
 
 ## 9. Limitations
 
@@ -309,28 +309,7 @@ lake env lean CollatzLean/AxiomReport.lean
 
 - Example 5 (in the rStation supplement or the repository folder `supplement/`): `python3 scripts/certified_lower_bounds.py --L 200` (needs numpy and mpmath) writes `data/certified_lower_bounds.json`; the re-check is `python3 scripts/verify_certificates.py`.
 - Corollary 4 and the paper-8 statements, for small parameters: `python3 scripts/check_transfer_v2.py`.
-- Archived computations of Appendix A: `supplement/README.md` in the repository.
-
-## Appendix A. Archived results of the parent manuscript
-
-The following results of the parent manuscript are archived in the `supplement/` folder of the repository at commit `40bd3b8` (about 50 MB, too large for the rStation supplement). They are not claims of this paper. The rStation supplement contains the scripts and data for Example 5 and Corollary 4 and a manifest of the repository folder.
-
-**Exact divisor counts.**
-- Scope: all divisors $d>1$ of $\Delta$ for $(L,k)$ on the line $k=\lfloor L\gamma\rfloor$, by meet-in-the-middle for moderate $L$.
-- Findings: full divisibility never occurs. On primitive words, $g^*<N^{\rm prim}_{L,k}$ in every computed case. The class counts for divisors with $5$ to $50$ expected classes behave like Poisson variables.
-
-**A census of $3x+q$ cycles.**
-- Scope: for every $q<60000$ prime to $6$, all cycles of length at most $1000$ consisting of integers prime to $q$. That is $144\,092$ cycles. Completeness follows from Belaga's bound on the cycle minimum [15].
-- Cross-checks: a separately written C program for $20000\le q<60000$, and an independent published list for $q<20000$.
-- Model comparison: the random model behind Section 6 predicts, without free parameters, $7629.5$ cycles with $k=\lfloor L\gamma\rfloor$; $7605$ are found.
-
-**Scaling and randomised maps** (Experiments 13–21).
-- Away from $k=\lfloor L\gamma\rfloor$, the ratio found/model depends approximately on $L/\sqrt q$ alone.
-- Randomised maps that preserve the congruence structure modulo $q$ reproduce the orbit statistics of $T_q$ better than those that break it. This comparison followed a design fixed before the run.
-
-**Spectral estimates** (Experiments 9 and 22b).
-- Floating-point values of $\kappa_d$ for primes up to about 2400 lie between $0.70$ and $0.84$, without drift. They are not certified.
-- In a comparison fixed before the run, primes with a short relation $2^l\equiv3^m$ had the larger estimate in most matched pairs. This is an association, not a causal statement.
+- Archived computations of the parent manuscript: `supplement/README.md` in the repository.
 
 ## References
 
@@ -361,5 +340,3 @@ The following results of the parent manuscript are archived in the `supplement/`
 [13] J. C. Lagarias. Ternary expansions of powers of 2. J. London Math. Soc. (2) 79 (2009), 562–588. https://arxiv.org/abs/math/0512006
 
 [14] S. Armstrong et al. Collatz: an open, AI-assisted research notebook. GitHub repository, 2026, commit `d99505d` (nodes `half-cancellation-for-few-mismatch-words`, `primitive-cancellation-below-half`, `actual-cycles-3x-d-corpus`). https://github.com/stgoa/collatz/tree/d99505d
-
-[15] E. G. Belaga. Effective polynomial upper bounds to perigees and numbers of $(3x+d)$-cycles of a given oddlength. Acta Arith. 106 (2003), 197–206. https://doi.org/10.4064/aa106-2-9
