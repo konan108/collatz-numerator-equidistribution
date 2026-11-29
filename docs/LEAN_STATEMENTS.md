@@ -1,4 +1,4 @@
-# Paper ↔ Lean: Zuordnung für `paper/rstation-equidist-v2.md`
+# Paper ↔ Lean: Zuordnung für rStation-Paper 245 (`paper/rstation-245-v1.md` und `-v2.md`; die Aussagen sind in beiden Versionen gleich)
 
 **Umgebung:** Lean 4.37.0-rc1, Mathlib `v4.37.0-rc1` (Commit `31ce06ea…`), Modulsystem. Repository-Wurzel = Lake-Projekt. Prüfen:
 

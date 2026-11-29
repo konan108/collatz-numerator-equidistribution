@@ -4,12 +4,12 @@ This folder is the canonical source for the manuscript. Edit it here, not in cop
 
 | File | Content |
 |---|---|
-| `rstation-equidist-v1.md` | Manuscript, version 1 (reviewed state `3a99ba6`; kept unchanged) |
-| `rstation-equidist-v1-abstract.md` | Abstract of version 1 |
-| `rstation-equidist-v2.md` | Manuscript, version 2 (after the ChatGPT review and its validation; new Corollary 4) |
-| `rstation-equidist-v2-title.md` | Title of version 2 for the title field |
-| `rstation-equidist-v2-abstract.md` | Abstract of version 2 for the metadata field |
-| `CHANGELOG-v2.md` | Changes v1 → v2 with review IDs, reasons and verification status |
+| `rstation-245-v1.md`, `-title.md`, `-abstract.md` | rStation paper 245, version 1, as published (freeze commit `b399ddd`, tag `equidist-v2`; internally called "equidist v2" before publication) |
+| `rstation-245-v2.md`, `-title.md`, `-abstract.md` | rStation paper 245, version 2 (minor revision after the review of version 1) |
+| `rstation-245-v2-change-summary.md` | `change_summary` for the version 2 submission |
+| `CHANGELOG-245-v2.md` | Changes version 1 → version 2 |
+| `archive/rstation-equidist-draft-v1*.md` | Internal first draft (reviewed by ChatGPT, state `3a99ba6`; never submitted) |
+| `CHANGELOG-245-v1.md` | Changes from the internal draft to the published version 1, with review IDs |
 
 Reviews: `../docs/reviews/2026-11-28-chatgpt-equidist-v1.md` (ChatGPT on v1) and `../docs/reviews/2026-11-28-claude-validation.md` (validation of that review).
 
