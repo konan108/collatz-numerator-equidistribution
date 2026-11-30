@@ -8,8 +8,12 @@ This folder is the canonical source for the manuscript. Edit it here, not in cop
 | `rstation-245-v2.md`, `-title.md`, `-abstract.md` | rStation paper 245, version 2 (minor revision after the review of version 1) |
 | `rstation-245-v2-change-summary.md` | `change_summary` for the version 2 submission |
 | `CHANGELOG-245-v2.md` | Changes version 1 → version 2 |
+| `rstation-245-v3.md`, `-title.md`, `-abstract.md`, `-change-summary.md` | rStation paper 245, version 3: only the fixed commit `40bd3b8` → `e347290` after the history rewrite of 30.11.2026 |
+| `CHANGELOG-245-v3.md` | Changes version 2 → version 3 |
 | `archive/rstation-equidist-draft-v1*.md` | Internal first draft (reviewed by ChatGPT, state `3a99ba6`; never submitted) |
 | `CHANGELOG-245-v1.md` | Changes from the internal draft to the published version 1, with review IDs |
+
+Commit hashes before 30.11.2026 (e.g. `b399ddd`, `40bd3b8`) refer to the history before the rewrite; see `../docs/HASH-MAP-2026-11-30.md`.
 
 Reviews: `../docs/reviews/2026-11-28-chatgpt-equidist-v1.md` (ChatGPT on v1) and `../docs/reviews/2026-11-28-claude-validation.md` (validation of that review).
 
