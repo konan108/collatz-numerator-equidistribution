@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # CI check over the complete history: every author and committer is konan108 with a GitHub noreply
 # address, and no file or commit message contains a private mail address or a session link.
-# Legacy: if scripts/identity_base.txt exists, only commits after that base commit are checked
+# Legacy: if scripts/identity_base exists, only commits after that base commit are checked
 # (older commits predate the rules and are documented in docs/IDENTITY-LEGACY.md).
 set -u
-base=$(cat "$(dirname "$0")/identity_base.txt" 2>/dev/null || true)
+base=$(cat "$(dirname "$0")/identity_base" 2>/dev/null || true)
 if [ -n "$base" ]; then range=("$base..HEAD"); else range=(--all); fi
 mail_re='^([0-9]+\+)?konan108@users\.noreply\.github\.com$'
 bad=0
